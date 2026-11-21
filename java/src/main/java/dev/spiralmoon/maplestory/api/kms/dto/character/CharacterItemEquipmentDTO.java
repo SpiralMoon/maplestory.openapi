@@ -85,6 +85,24 @@ public class CharacterItemEquipmentDTO implements dev.spiralmoon.maplestory.api.
     private CharacterItemEquipmentTitleDTO title;
 
     /**
+     * 프리셋 1번 칭호 정보
+     */
+    @JsonProperty("title_preset1")
+    private CharacterItemEquipmentTitlePresetDTO titlePreset1;
+
+    /**
+     * 프리셋 2번 칭호 정보
+     */
+    @JsonProperty("title_preset2")
+    private CharacterItemEquipmentTitlePresetDTO titlePreset2;
+
+    /**
+     * 프리셋 3번 칭호 정보
+     */
+    @JsonProperty("title_preset3")
+    private CharacterItemEquipmentTitlePresetDTO titlePreset3;
+
+    /**
      * 외형 설정에 등록한 훈장 외형 정보
      */
     @JsonProperty("medal_shape")

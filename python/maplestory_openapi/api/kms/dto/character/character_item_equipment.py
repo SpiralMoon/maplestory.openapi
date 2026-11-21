@@ -521,7 +521,7 @@ class CharacterItemEquipmentTitlePreset(BaseModel):
     title_description: str | None
     date_expire: datetime | None
     date_option_expire: datetime | None
-    is_option_expired: bool | None
+    is_option_expired: bool | None = None
     title_shape_name: str | None
     title_shape_icon: str | None
     title_shape_description: str | None
@@ -552,9 +552,6 @@ class CharacterItemEquipmentTitle(BaseModel, BaseCharacterItemEquipmentTitle):
         title_shape_icon(str or None): 외형 설정에 등록한 칭호 아이콘
         title_shape_description(str or None): 외형 설정에 등록한 칭호 설명
         preset_no (int | None): 적용 중인 프리셋 번호
-        title_preset_1 (CharacterItemEquipmentTitlePreset | None): 프리셋 1번 칭호 정보
-        title_preset_2 (CharacterItemEquipmentTitlePreset | None): 프리셋 2번 칭호 정보
-        title_preset_3 (CharacterItemEquipmentTitlePreset | None): 프리셋 3번 칭호 정보
     """
     title_name: str | None
     title_icon: str | None
@@ -567,9 +564,6 @@ class CharacterItemEquipmentTitle(BaseModel, BaseCharacterItemEquipmentTitle):
     title_shape_icon: str | None
     title_shape_description: str | None
     preset_no: int | None
-    title_preset_1: CharacterItemEquipmentTitlePreset | None = None
-    title_preset_2: CharacterItemEquipmentTitlePreset | None = None
-    title_preset_3: CharacterItemEquipmentTitlePreset | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -617,6 +611,9 @@ class CharacterItemEquipment(BaseModel, BaseCharacterItemEquipment):
         item_equipment_preset_2(list[CharacterItemEquipmentInfo] or None): 2번 프리셋 장비 정보
         item_equipment_preset_3(list[CharacterItemEquipmentInfo] or None): 3번 프리셋 장비 정보
         title(CharacterItemEquipmentTitle or None): 칭호 정보
+        title_preset1(CharacterItemEquipmentTitlePreset or None): 프리셋 1번 칭호 정보
+        title_preset2(CharacterItemEquipmentTitlePreset or None): 프리셋 2번 칭호 정보
+        title_preset3(CharacterItemEquipmentTitlePreset or None): 프리셋 3번 칭호 정보
         medal_shape(CharacterItemEquipmentMedalShape or None): 캐릭터 외형 설정에 등록한 훈장 외형 정보
         dragon_equipment(list[CharacterItemEquipmentInfo]): 에반 드래곤 장비 정보 (에반인 경우 응답)
         mechanic_equipment(list[CharacterItemEquipmentInfo]): 메카닉 장비 정보 (메카닉인 경우 응답)
@@ -630,6 +627,9 @@ class CharacterItemEquipment(BaseModel, BaseCharacterItemEquipment):
     item_equipment_preset_2: list[CharacterItemEquipmentInfo]
     item_equipment_preset_3: list[CharacterItemEquipmentInfo]
     title: CharacterItemEquipmentTitle | None
+    title_preset1: CharacterItemEquipmentTitlePreset | None = None
+    title_preset2: CharacterItemEquipmentTitlePreset | None = None
+    title_preset3: CharacterItemEquipmentTitlePreset | None = None
     medal_shape: CharacterItemEquipmentMedalShape | None
     dragon_equipment: list[CharacterItemEquipmentDragonInfo]
     mechanic_equipment: list[CharacterItemEquipmentMechanicInfo]

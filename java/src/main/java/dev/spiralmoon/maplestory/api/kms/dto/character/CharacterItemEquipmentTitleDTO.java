@@ -117,22 +117,4 @@ public class CharacterItemEquipmentTitleDTO implements dev.spiralmoon.maplestory
      */
     @JsonProperty("preset_no")
     private Integer presetNo;
-
-    /**
-     * 프리셋 1번 칭호 정보
-     */
-    @JsonProperty("title_preset_1")
-    private CharacterItemEquipmentTitlePresetDTO titlePreset1;
-
-    /**
-     * 프리셋 2번 칭호 정보
-     */
-    @JsonProperty("title_preset_2")
-    private CharacterItemEquipmentTitlePresetDTO titlePreset2;
-
-    /**
-     * 프리셋 3번 칭호 정보
-     */
-    @JsonProperty("title_preset_3")
-    private CharacterItemEquipmentTitlePresetDTO titlePreset3;
 }

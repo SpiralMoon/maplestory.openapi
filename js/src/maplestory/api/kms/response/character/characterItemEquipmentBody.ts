@@ -8,6 +8,9 @@ export type CharacterItemEquipmentBody = {
   item_equipment_preset_2: CharacterItemEquipmentInfoBody[] | null;
   item_equipment_preset_3: CharacterItemEquipmentInfoBody[] | null;
   title: CharacterItemEquipmentTitleBody | null;
+  title_preset1: CharacterItemEquipmentTitlePresetBody | null;
+  title_preset2: CharacterItemEquipmentTitlePresetBody | null;
+  title_preset3: CharacterItemEquipmentTitlePresetBody | null;
   medal_shape: CharacterItemEquipmentMedalShapeBody | null;
   dragon_equipment: CharacterItemEquipmentDragonInfoBody[];
   mechanic_equipment: CharacterItemEquipmentMechanicInfoBody[];
@@ -209,9 +212,6 @@ export type CharacterItemEquipmentTitleBody = {
   title_shape_name: string | null;
   title_shape_icon: string | null;
   title_shape_description: string | null;
-  title_preset_1: CharacterItemEquipmentTitlePresetBody | null;
-  title_preset_2: CharacterItemEquipmentTitlePresetBody | null;
-  title_preset_3: CharacterItemEquipmentTitlePresetBody | null;
 };
 
 export type CharacterItemEquipmentTitlePresetBody = {

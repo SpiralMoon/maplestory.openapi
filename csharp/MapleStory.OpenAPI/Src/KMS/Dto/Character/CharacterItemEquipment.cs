@@ -84,6 +84,24 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public override CharacterItemEquipmentTitleDTO? Title { get; set; }
 
         /// <summary>
+        /// 프리셋 1번 칭호 정보
+        /// </summary>
+        [JsonProperty("title_preset1")]
+        public CharacterItemEquipmentTitlePresetDTO? TitlePreset1 { get; set; }
+
+        /// <summary>
+        /// 프리셋 2번 칭호 정보
+        /// </summary>
+        [JsonProperty("title_preset2")]
+        public CharacterItemEquipmentTitlePresetDTO? TitlePreset2 { get; set; }
+
+        /// <summary>
+        /// 프리셋 3번 칭호 정보
+        /// </summary>
+        [JsonProperty("title_preset3")]
+        public CharacterItemEquipmentTitlePresetDTO? TitlePreset3 { get; set; }
+
+        /// <summary>
         /// 외형 설정에 등록한 훈장 외형 정보
         /// </summary>
         [JsonProperty("medal_shape")]
@@ -220,24 +238,6 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("preset_no")]
         public int? PresetNo { get; set; }
-
-        /// <summary>
-        /// 프리셋 1번 칭호 정보
-        /// </summary>
-        [JsonProperty("title_preset_1")]
-        public CharacterItemEquipmentTitlePresetDTO? TitlePreset1 { get; set; }
-
-        /// <summary>
-        /// 프리셋 2번 칭호 정보
-        /// </summary>
-        [JsonProperty("title_preset_2")]
-        public CharacterItemEquipmentTitlePresetDTO? TitlePreset2 { get; set; }
-
-        /// <summary>
-        /// 프리셋 3번 칭호 정보
-        /// </summary>
-        [JsonProperty("title_preset_3")]
-        public CharacterItemEquipmentTitlePresetDTO? TitlePreset3 { get; set; }
     }
 
     /// <summary>

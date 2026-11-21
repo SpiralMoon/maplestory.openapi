@@ -65,6 +65,21 @@ export class CharacterItemEquipmentDto extends base.CharacterItemEquipmentDto {
   public override title: CharacterItemEquipmentTitleDto | null;
 
   /**
+   * 프리셋 1번 칭호 정보
+   */
+  public titlePreset1: CharacterItemEquipmentTitlePresetDto | null;
+
+  /**
+   * 프리셋 2번 칭호 정보
+   */
+  public titlePreset2: CharacterItemEquipmentTitlePresetDto | null;
+
+  /**
+   * 프리셋 3번 칭호 정보
+   */
+  public titlePreset3: CharacterItemEquipmentTitlePresetDto | null;
+
+  /**
    * 외형 설정에 등록한 훈장 외형 정보
    */
   public override medalShape: CharacterItemEquipmentMedalShapeDto | null;
@@ -92,6 +107,9 @@ export class CharacterItemEquipmentDto extends base.CharacterItemEquipmentDto {
       item_equipment_preset_2,
       item_equipment_preset_3,
       title,
+      title_preset1,
+      title_preset2,
+      title_preset3,
       medal_shape,
       dragon_equipment,
       mechanic_equipment,
@@ -117,6 +135,15 @@ export class CharacterItemEquipmentDto extends base.CharacterItemEquipmentDto {
         (equipment) => new CharacterItemEquipmentInfoDto(equipment),
       ) ?? [];
     this.title = title ? new CharacterItemEquipmentTitleDto(title) : null;
+    this.titlePreset1 = title_preset1
+      ? new CharacterItemEquipmentTitlePresetDto(title_preset1)
+      : null;
+    this.titlePreset2 = title_preset2
+      ? new CharacterItemEquipmentTitlePresetDto(title_preset2)
+      : null;
+    this.titlePreset3 = title_preset3
+      ? new CharacterItemEquipmentTitlePresetDto(title_preset3)
+      : null;
     this.medalShape = medal_shape
       ? new CharacterItemEquipmentMedalShapeDto(medal_shape)
       : null;
@@ -188,21 +215,6 @@ export class CharacterItemEquipmentTitleDto extends base.CharacterItemEquipmentT
    */
   public override titleShapeDescription: string | null;
 
-  /**
-   * 프리셋 1번 칭호 정보
-   */
-  public titlePreset1: CharacterItemEquipmentTitlePresetDto | null;
-
-  /**
-   * 프리셋 2번 칭호 정보
-   */
-  public titlePreset2: CharacterItemEquipmentTitlePresetDto | null;
-
-  /**
-   * 프리셋 3번 칭호 정보
-   */
-  public titlePreset3: CharacterItemEquipmentTitlePresetDto | null;
-
   constructor(obj: CharacterItemEquipmentTitleBody) {
     super();
 
@@ -216,9 +228,6 @@ export class CharacterItemEquipmentTitleDto extends base.CharacterItemEquipmentT
       title_shape_name,
       title_shape_icon,
       title_shape_description,
-      title_preset_1,
-      title_preset_2,
-      title_preset_3,
     } = obj;
 
     this.presetNo = preset_no;
@@ -228,15 +237,6 @@ export class CharacterItemEquipmentTitleDto extends base.CharacterItemEquipmentT
     this.titleShapeName = title_shape_name;
     this.titleShapeIcon = title_shape_icon;
     this.titleShapeDescription = title_shape_description;
-    this.titlePreset1 = title_preset_1
-      ? new CharacterItemEquipmentTitlePresetDto(title_preset_1)
-      : null;
-    this.titlePreset2 = title_preset_2
-      ? new CharacterItemEquipmentTitlePresetDto(title_preset_2)
-      : null;
-    this.titlePreset3 = title_preset_3
-      ? new CharacterItemEquipmentTitlePresetDto(title_preset_3)
-      : null;
 
     if (date_expire === 'expired') {
       this.isExpired = true;
