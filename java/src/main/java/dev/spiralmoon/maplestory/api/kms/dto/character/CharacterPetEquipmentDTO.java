@@ -266,6 +266,12 @@ public class CharacterPetEquipmentDTO implements dev.spiralmoon.maplestory.api.c
     private String worldSharePet1PetType;
 
     /**
+     * 월드 공유 펫1 장착 프리셋 번호
+     */
+    @JsonProperty("world_share_pet_1_equipment_preset_no")
+    private Integer worldSharePet1EquipmentPresetNo;
+
+    /**
      * 월드 공유 펫1 장착 정보
      */
     @JsonProperty("world_share_pet_1_equipment")
@@ -331,6 +337,12 @@ public class CharacterPetEquipmentDTO implements dev.spiralmoon.maplestory.api.c
      */
     @JsonProperty("world_share_pet_2_pet_type")
     private String worldSharePet2PetType;
+
+    /**
+     * 월드 공유 펫2 장착 프리셋 번호
+     */
+    @JsonProperty("world_share_pet_2_equipment_preset_no")
+    private Integer worldSharePet2EquipmentPresetNo;
 
     /**
      * 월드 공유 펫2 장착 정보
@@ -400,6 +412,12 @@ public class CharacterPetEquipmentDTO implements dev.spiralmoon.maplestory.api.c
     private String worldSharePet3PetType;
 
     /**
+     * 월드 공유 펫3 장착 프리셋 번호
+     */
+    @JsonProperty("world_share_pet_3_equipment_preset_no")
+    private Integer worldSharePet3EquipmentPresetNo;
+
+    /**
      * 월드 공유 펫3 장착 정보
      */
     @JsonProperty("world_share_pet_3_equipment")
@@ -435,6 +453,13 @@ public class CharacterPetEquipmentDTO implements dev.spiralmoon.maplestory.api.c
      */
     @JsonProperty("world_share_pet_3_appearance_icon")
     private String worldSharePet3AppearanceIcon;
+
+    /**
+     * 월드 펫 장착 아이템 프리셋 정보
+     */
+    @JsonProperty("world_share_pet_equipment_preset")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<CharacterPetEquipmentWorldSharePetEquipmentPresetDTO> worldSharePetEquipmentPreset;
 
     /**
      * 루나 쁘띠 펫 스킬 정보

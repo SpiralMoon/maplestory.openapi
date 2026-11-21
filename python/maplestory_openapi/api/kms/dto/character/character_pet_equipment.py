@@ -84,6 +84,43 @@ class CharacterPetEquipmentPetiteLunaPetSkill(BaseModel):
     skill_icon: str | None
 
 
+class CharacterPetEquipmentWorldSharePetEquipmentPreset(BaseModel):
+    """
+    캐릭터 월드 펫 장착 아이템 프리셋 정보
+
+    Attributes:
+        preset_no (int): 프리셋 번호
+        slot_no (int): 장착 슬롯 번호
+        item_name (str or None): 아이템 명
+        item_icon (str or None): 아이템 아이콘
+        item_description (str or None): 아이템 설명
+        item_option (list[CharacterPetEquipmentItemOption]): 아이템의 표기상 옵션
+        scroll_upgrade (int): 주문서 횟수
+        scroll_upgradable (int): 주문서 잔여 횟수
+        item_shape (str or None): 아이템 외형 명
+        item_shape_icon (str or None): 아이템 외형 아이콘
+        item_date_expire (datetime or None): 아이템 만료시간 (KST, null:무제한, -1:미착용)
+    """
+    preset_no: int
+    slot_no: int
+    item_name: str | None
+    item_icon: str | None
+    item_description: str | None
+    item_option: list[CharacterPetEquipmentItemOption]
+    scroll_upgrade: int
+    scroll_upgradable: int
+    item_shape: str | None
+    item_shape_icon: str | None
+    item_date_expire: datetime | None
+
+    @field_validator("item_option", mode="before")
+    @classmethod
+    def null_as_empty(cls, v):
+        if v is None:
+            return []
+        return v
+
+
 class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
     """
     캐릭터 펫 장비 정보
@@ -132,6 +169,7 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
         world_share_pet_1_icon (str or None): 월드 공유 펫1 아이콘
         world_share_pet_1_description (str or None): 월드 공유 펫1 설명
         world_share_pet_1_pet_type (str or None): 월드 공유 펫1 원더 펫 종류
+        world_share_pet_1_equipment_preset_no (int or None): 월드 공유 펫1 장착 프리셋 번호
         world_share_pet_1_equipment (CharacterPetEquipmentItem or None): 월드 공유 펫1 장착 정보
         world_share_pet_1_auto_skill (CharacterPetEquipmentAutoSkill or None): 월드 공유 펫1 버프 자동스킬 정보
         world_share_pet_1_skill (list[str]): 월드 공유 펫1 펫 보유 스킬
@@ -143,6 +181,7 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
         world_share_pet_2_icon (str or None): 월드 공유 펫2 아이콘
         world_share_pet_2_description (str or None): 월드 공유 펫2 설명
         world_share_pet_2_pet_type (str or None): 월드 공유 펫2 원더 펫 종류
+        world_share_pet_2_equipment_preset_no (int or None): 월드 공유 펫2 장착 프리셋 번호
         world_share_pet_2_equipment (CharacterPetEquipmentItem or None): 월드 공유 펫2 장착 정보
         world_share_pet_2_auto_skill (CharacterPetEquipmentAutoSkill or None): 월드 공유 펫2 버프 자동스킬 정보
         world_share_pet_2_skill (list[str]): 월드 공유 펫2 펫 보유 스킬
@@ -154,12 +193,14 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
         world_share_pet_3_icon (str or None): 월드 공유 펫3 아이콘
         world_share_pet_3_description (str or None): 월드 공유 펫3 설명
         world_share_pet_3_pet_type (str or None): 월드 공유 펫3 원더 펫 종류
+        world_share_pet_3_equipment_preset_no (int or None): 월드 공유 펫3 장착 프리셋 번호
         world_share_pet_3_equipment (CharacterPetEquipmentItem or None): 월드 공유 펫3 장착 정보
         world_share_pet_3_auto_skill (CharacterPetEquipmentAutoSkill or None): 월드 공유 펫3 버프 자동스킬 정보
         world_share_pet_3_skill (list[str]): 월드 공유 펫3 펫 보유 스킬
         world_share_pet_3_date_expire (datetime or None): 월드 공유 펫3 마법의 시간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
         world_share_pet_3_appearance (str or None): 월드 공유 펫3 외형 명
         world_share_pet_3_appearance_icon (str or None): 월드 공유 펫3 외형 아이콘
+        world_share_pet_equipment_preset (list[CharacterPetEquipmentWorldSharePetEquipmentPreset]): 월드 펫 장착 아이템 프리셋 정보
         petite_luna_pet_skill (list[CharacterPetEquipmentPetiteLunaPetSkill]): 루나 쁘띠 펫 스킬 정보
     """
     date: datetime | None
@@ -205,6 +246,7 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
     world_share_pet_1_icon: str | None
     world_share_pet_1_description: str | None
     world_share_pet_1_pet_type: str | None
+    world_share_pet_1_equipment_preset_no: int | None
     world_share_pet_1_equipment: CharacterPetEquipmentItem | None
     world_share_pet_1_auto_skill: CharacterPetEquipmentAutoSkill | None
     world_share_pet_1_skill: list[str]
@@ -216,6 +258,7 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
     world_share_pet_2_icon: str | None
     world_share_pet_2_description: str | None
     world_share_pet_2_pet_type: str | None
+    world_share_pet_2_equipment_preset_no: int | None
     world_share_pet_2_equipment: CharacterPetEquipmentItem | None
     world_share_pet_2_auto_skill: CharacterPetEquipmentAutoSkill | None
     world_share_pet_2_skill: list[str]
@@ -227,12 +270,14 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
     world_share_pet_3_icon: str | None
     world_share_pet_3_description: str | None
     world_share_pet_3_pet_type: str | None
+    world_share_pet_3_equipment_preset_no: int | None
     world_share_pet_3_equipment: CharacterPetEquipmentItem | None
     world_share_pet_3_auto_skill: CharacterPetEquipmentAutoSkill | None
     world_share_pet_3_skill: list[str]
     world_share_pet_3_date_expire: datetime | None
     world_share_pet_3_appearance: str | None
     world_share_pet_3_appearance_icon: str | None
+    world_share_pet_equipment_preset: list[CharacterPetEquipmentWorldSharePetEquipmentPreset]
     petite_luna_pet_skill: list[CharacterPetEquipmentPetiteLunaPetSkill]
 
     @model_validator(mode="before")
@@ -259,7 +304,7 @@ class CharacterPetEquipment(BaseModel, BaseCharacterPetEquipment):
             values["pet_3_date_expire"] = None
         return values
 
-    @field_validator("pet_1_skill", "pet_2_skill", "pet_3_skill", "world_share_pet_1_skill", "world_share_pet_2_skill", "world_share_pet_3_skill", "petite_luna_pet_skill", mode="before")
+    @field_validator("pet_1_skill", "pet_2_skill", "pet_3_skill", "world_share_pet_1_skill", "world_share_pet_2_skill", "world_share_pet_3_skill", "world_share_pet_equipment_preset", "petite_luna_pet_skill", mode="before")
     @classmethod
     def null_as_empty(cls, v):
         if v is None:

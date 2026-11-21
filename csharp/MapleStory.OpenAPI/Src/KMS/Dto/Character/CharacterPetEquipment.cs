@@ -351,6 +351,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public string? WorldSharePet1PetType { get; set; }
 
         /// <summary>
+        /// 월드 공유 펫1 장착 프리셋 번호
+        /// </summary>
+        [JsonProperty("world_share_pet_1_equipment_preset_no")]
+        public int? WorldSharePet1EquipmentPresetNo { get; set; }
+
+        /// <summary>
         /// 월드 공유 펫1 장착 정보
         /// </summary>
         [JsonProperty("world_share_pet_1_equipment")]
@@ -428,6 +434,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("world_share_pet_2_pet_type")]
         public string? WorldSharePet2PetType { get; set; }
+
+        /// <summary>
+        /// 월드 공유 펫2 장착 프리셋 번호
+        /// </summary>
+        [JsonProperty("world_share_pet_2_equipment_preset_no")]
+        public int? WorldSharePet2EquipmentPresetNo { get; set; }
 
         /// <summary>
         /// 월드 공유 펫2 장착 정보
@@ -509,6 +521,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public string? WorldSharePet3PetType { get; set; }
 
         /// <summary>
+        /// 월드 공유 펫3 장착 프리셋 번호
+        /// </summary>
+        [JsonProperty("world_share_pet_3_equipment_preset_no")]
+        public int? WorldSharePet3EquipmentPresetNo { get; set; }
+
+        /// <summary>
         /// 월드 공유 펫3 장착 정보
         /// </summary>
         [JsonProperty("world_share_pet_3_equipment")]
@@ -556,6 +574,13 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("world_share_pet_3_appearance_icon")]
         public string? WorldSharePet3AppearanceIcon { get; set; }
+
+        /// <summary>
+        /// 월드 펫 장착 아이템 프리셋 정보
+        /// </summary>
+        [JsonProperty("world_share_pet_equipment_preset")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterPetEquipmentWorldSharePetEquipmentPresetDTO> WorldSharePetEquipmentPreset { get; set; } = new();
 
         /// <summary>
         /// 루나 쁘띠 펫 스킬 정보
@@ -669,6 +694,79 @@ namespace MapleStory.OpenAPI.KMS.DTO
 
         /// <summary>
         /// 아이템 만료시간 (KST, 분 단위는 일괄 0으로 표기, null:무제한, -1:미착용)
+        /// </summary>
+        [JsonProperty("item_date_expire")]
+        public string? ItemDateExpire { get; set; }
+    }
+
+    /// <summary>
+    /// 캐릭터 월드 펫 장착 아이템 프리셋 정보
+    /// </summary>
+    public class CharacterPetEquipmentWorldSharePetEquipmentPresetDTO
+    {
+        /// <summary>
+        /// 프리셋 번호
+        /// </summary>
+        [JsonProperty("preset_no")]
+        public int PresetNo { get; set; }
+
+        /// <summary>
+        /// 장착 슬롯 번호
+        /// </summary>
+        [JsonProperty("slot_no")]
+        public int SlotNo { get; set; }
+
+        /// <summary>
+        /// 아이템 명
+        /// </summary>
+        [JsonProperty("item_name")]
+        public string? ItemName { get; set; }
+
+        /// <summary>
+        /// 아이템 아이콘
+        /// </summary>
+        [JsonProperty("item_icon")]
+        public string? ItemIcon { get; set; }
+
+        /// <summary>
+        /// 아이템 설명
+        /// </summary>
+        [JsonProperty("item_description")]
+        public string? ItemDescription { get; set; }
+
+        /// <summary>
+        /// 아이템의 표기상 옵션
+        /// </summary>
+        [JsonProperty("item_option")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterPetEquipmentItemOptionDTO> ItemOption { get; set; } = new();
+
+        /// <summary>
+        /// 주문서 횟수
+        /// </summary>
+        [JsonProperty("scroll_upgrade")]
+        public int ScrollUpgrade { get; set; }
+
+        /// <summary>
+        /// 주문서 잔여 횟수
+        /// </summary>
+        [JsonProperty("scroll_upgradable")]
+        public int ScrollUpgradable { get; set; }
+
+        /// <summary>
+        /// 아이템 외형 명
+        /// </summary>
+        [JsonProperty("item_shape")]
+        public string? ItemShape { get; set; }
+
+        /// <summary>
+        /// 아이템 외형 아이콘
+        /// </summary>
+        [JsonProperty("item_shape_icon")]
+        public string? ItemShapeIcon { get; set; }
+
+        /// <summary>
+        /// 아이템 만료시간 (KST, null:무제한, -1:미착용)
         /// </summary>
         [JsonProperty("item_date_expire")]
         public string? ItemDateExpire { get; set; }

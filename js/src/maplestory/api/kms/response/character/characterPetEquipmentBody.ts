@@ -39,6 +39,7 @@ export type CharacterPetEquipmentBody = {
   world_share_pet_1_icon: string | null;
   world_share_pet_1_description: string | null;
   world_share_pet_1_pet_type: string | null;
+  world_share_pet_1_equipment_preset_no: number | null;
   world_share_pet_1_equipment: CharacterPetEquipmentItemBody | null;
   world_share_pet_1_auto_skill: CharacterPetEquipmentAutoSkillBody | null;
   world_share_pet_1_skill: string[];
@@ -50,6 +51,7 @@ export type CharacterPetEquipmentBody = {
   world_share_pet_2_icon: string | null;
   world_share_pet_2_description: string | null;
   world_share_pet_2_pet_type: string | null;
+  world_share_pet_2_equipment_preset_no: number | null;
   world_share_pet_2_equipment: CharacterPetEquipmentItemBody | null;
   world_share_pet_2_auto_skill: CharacterPetEquipmentAutoSkillBody | null;
   world_share_pet_2_skill: string[];
@@ -61,12 +63,14 @@ export type CharacterPetEquipmentBody = {
   world_share_pet_3_icon: string | null;
   world_share_pet_3_description: string | null;
   world_share_pet_3_pet_type: string | null;
+  world_share_pet_3_equipment_preset_no: number | null;
   world_share_pet_3_equipment: CharacterPetEquipmentItemBody | null;
   world_share_pet_3_auto_skill: CharacterPetEquipmentAutoSkillBody | null;
   world_share_pet_3_skill: string[];
   world_share_pet_3_date_expire: string | null;
   world_share_pet_3_appearance: string | null;
   world_share_pet_3_appearance_icon: string | null;
+  world_share_pet_equipment_preset: CharacterPetEquipmentWorldSharePetEquipmentPresetBody[];
   petite_luna_pet_skill: CharacterPetEquipmentPetiteLunaPetSkillBody[];
 };
 
@@ -99,4 +103,18 @@ export type CharacterPetEquipmentPetiteLunaPetSkillBody = {
   skill_description: string | null;
   skill_effect: string | null;
   skill_icon: string | null;
+};
+
+export type CharacterPetEquipmentWorldSharePetEquipmentPresetBody = {
+  preset_no: number;
+  slot_no: number;
+  item_name: string | null;
+  item_icon: string | null;
+  item_description: string | null;
+  item_option: CharacterPetEquipmentItemOptionBody[];
+  scroll_upgrade: number;
+  scroll_upgradable: number;
+  item_shape: string | null;
+  item_shape_icon: string | null;
+  item_date_expire: string | null;
 };

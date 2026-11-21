@@ -5,6 +5,7 @@ import {
   CharacterPetEquipmentItemBody,
   CharacterPetEquipmentItemOptionBody,
   CharacterPetEquipmentPetiteLunaPetSkillBody,
+  CharacterPetEquipmentWorldSharePetEquipmentPresetBody,
 } from '../../response/character/characterPetEquipmentBody';
 
 /**
@@ -227,6 +228,11 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
   public worldSharePet1PetType: string | null;
 
   /**
+   * 월드 공유 펫1 장착 프리셋 번호
+   */
+  public worldSharePet1EquipmentPresetNo: number | null;
+
+  /**
    * 월드 공유 펫1 장착 정보
    */
   public worldSharePet1Equipment: CharacterPetEquipmentItemDto | null;
@@ -280,6 +286,11 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
    * 월드 공유 펫2 원더 펫 종류
    */
   public worldSharePet2PetType: string | null;
+
+  /**
+   * 월드 공유 펫2 장착 프리셋 번호
+   */
+  public worldSharePet2EquipmentPresetNo: number | null;
 
   /**
    * 월드 공유 펫2 장착 정보
@@ -337,6 +348,11 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
   public worldSharePet3PetType: string | null;
 
   /**
+   * 월드 공유 펫3 장착 프리셋 번호
+   */
+  public worldSharePet3EquipmentPresetNo: number | null;
+
+  /**
    * 월드 공유 펫3 장착 정보
    */
   public worldSharePet3Equipment: CharacterPetEquipmentItemDto | null;
@@ -365,6 +381,11 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
    * 월드 공유 펫3 외형 아이콘
    */
   public worldSharePet3AppearanceIcon: string | null;
+
+  /**
+   * 월드 펫 장착 아이템 프리셋 정보
+   */
+  public worldSharePetEquipmentPreset: CharacterPetEquipmentWorldSharePetEquipmentPresetDto[];
 
   /**
    * 루나 쁘띠 펫 스킬 정보
@@ -415,6 +436,7 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
       world_share_pet_1_icon,
       world_share_pet_1_description,
       world_share_pet_1_pet_type,
+      world_share_pet_1_equipment_preset_no,
       world_share_pet_1_equipment,
       world_share_pet_1_auto_skill,
       world_share_pet_1_skill,
@@ -426,6 +448,7 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
       world_share_pet_2_icon,
       world_share_pet_2_description,
       world_share_pet_2_pet_type,
+      world_share_pet_2_equipment_preset_no,
       world_share_pet_2_equipment,
       world_share_pet_2_auto_skill,
       world_share_pet_2_skill,
@@ -437,12 +460,14 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
       world_share_pet_3_icon,
       world_share_pet_3_description,
       world_share_pet_3_pet_type,
+      world_share_pet_3_equipment_preset_no,
       world_share_pet_3_equipment,
       world_share_pet_3_auto_skill,
       world_share_pet_3_skill,
       world_share_pet_3_date_expire,
       world_share_pet_3_appearance,
       world_share_pet_3_appearance_icon,
+      world_share_pet_equipment_preset,
       petite_luna_pet_skill,
     } = obj;
 
@@ -520,6 +545,8 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
     this.worldSharePet1Icon = world_share_pet_1_icon;
     this.worldSharePet1Description = world_share_pet_1_description;
     this.worldSharePet1PetType = world_share_pet_1_pet_type;
+    this.worldSharePet1EquipmentPresetNo =
+      world_share_pet_1_equipment_preset_no;
     this.worldSharePet1Equipment = world_share_pet_1_equipment
       ? new CharacterPetEquipmentItemDto(world_share_pet_1_equipment)
       : null;
@@ -538,6 +565,8 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
     this.worldSharePet2Icon = world_share_pet_2_icon;
     this.worldSharePet2Description = world_share_pet_2_description;
     this.worldSharePet2PetType = world_share_pet_2_pet_type;
+    this.worldSharePet2EquipmentPresetNo =
+      world_share_pet_2_equipment_preset_no;
     this.worldSharePet2Equipment = world_share_pet_2_equipment
       ? new CharacterPetEquipmentItemDto(world_share_pet_2_equipment)
       : null;
@@ -556,6 +585,8 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
     this.worldSharePet3Icon = world_share_pet_3_icon;
     this.worldSharePet3Description = world_share_pet_3_description;
     this.worldSharePet3PetType = world_share_pet_3_pet_type;
+    this.worldSharePet3EquipmentPresetNo =
+      world_share_pet_3_equipment_preset_no;
     this.worldSharePet3Equipment = world_share_pet_3_equipment
       ? new CharacterPetEquipmentItemDto(world_share_pet_3_equipment)
       : null;
@@ -568,6 +599,12 @@ export class CharacterPetEquipmentDto extends base.CharacterPetEquipmentDto {
       : null;
     this.worldSharePet3Appearance = world_share_pet_3_appearance;
     this.worldSharePet3AppearanceIcon = world_share_pet_3_appearance_icon;
+    this.worldSharePetEquipmentPreset = (
+      world_share_pet_equipment_preset ?? []
+    ).map(
+      (preset) =>
+        new CharacterPetEquipmentWorldSharePetEquipmentPresetDto(preset),
+    );
 
     this.petiteLunaPetSkill = (petite_luna_pet_skill ?? []).map(
       (skill) => new CharacterPetEquipmentPetiteLunaPetSkillDto(skill),
@@ -733,6 +770,96 @@ export class CharacterPetEquipmentItemDto extends base.CharacterPetEquipmentItem
       item_date_expire,
     } = obj;
 
+    this.itemName = item_name;
+    this.itemIcon = item_icon;
+    this.itemDescription = item_description;
+    this.itemOption = item_option.map(
+      (option) => new CharacterPetEquipmentItemOptionDto(option),
+    );
+    this.scrollUpgrade = scroll_upgrade;
+    this.scrollUpgradable = scroll_upgradable;
+    this.itemShape = item_shape;
+    this.itemShapeIcon = item_shape_icon;
+    this.itemDateExpire = item_date_expire ? new Date(item_date_expire) : null;
+  }
+}
+
+/**
+ * 캐릭터 월드 펫 장착 아이템 프리셋 정보
+ */
+export class CharacterPetEquipmentWorldSharePetEquipmentPresetDto {
+  /**
+   * 프리셋 번호
+   */
+  public presetNo: number;
+
+  /**
+   * 장착 슬롯 번호
+   */
+  public slotNo: number;
+
+  /**
+   * 아이템 명
+   */
+  public itemName: string | null;
+
+  /**
+   * 아이템 아이콘
+   */
+  public itemIcon: string | null;
+
+  /**
+   * 아이템 설명
+   */
+  public itemDescription: string | null;
+
+  /**
+   * 아이템의 표기상 옵션
+   */
+  public itemOption: CharacterPetEquipmentItemOptionDto[];
+
+  /**
+   * 주문서 횟수
+   */
+  public scrollUpgrade: number;
+
+  /**
+   * 주문서 잔여 횟수
+   */
+  public scrollUpgradable: number;
+
+  /**
+   * 아이템 외형 명
+   */
+  public itemShape: string | null;
+
+  /**
+   * 아이템 외형 아이콘
+   */
+  public itemShapeIcon: string | null;
+
+  /**
+   * 아이템 만료시간 (KST, null:무제한, -1:미착용)
+   */
+  public itemDateExpire: Date | null;
+
+  constructor(obj: CharacterPetEquipmentWorldSharePetEquipmentPresetBody) {
+    const {
+      preset_no,
+      slot_no,
+      item_name,
+      item_icon,
+      item_description,
+      item_option,
+      scroll_upgrade,
+      scroll_upgradable,
+      item_shape,
+      item_shape_icon,
+      item_date_expire,
+    } = obj;
+
+    this.presetNo = preset_no;
+    this.slotNo = slot_no;
     this.itemName = item_name;
     this.itemIcon = item_icon;
     this.itemDescription = item_description;
