@@ -79,10 +79,22 @@ public class CharacterCashItemEquipmentPresetDTO implements dev.spiralmoon.maple
     private String cashItemLabel;
 
     /**
+     * 컬러링 프리즘 적용 여부 (0:미적용, 1:적용)
+     */
+    @JsonProperty("coloring_prism_flag")
+    private String coloringPrismFlag;
+
+    /**
      * 캐시 장비 컬러링프리즘 정보
      */
     @JsonProperty("cash_item_coloring_prism")
     private CharacterCashItemEquipmentColoringPrismDTO cashItemColoringPrism;
+
+    /**
+     * 이펙트 프리즘 적용 여부 (0:미적용, 1:적용)
+     */
+    @JsonProperty("effect_prism_flag")
+    private String effectPrismFlag;
 
     /**
      * 캐시 장비(무기) 이펙트 프리즘 정보

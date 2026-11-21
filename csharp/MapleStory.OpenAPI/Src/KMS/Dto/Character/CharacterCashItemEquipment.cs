@@ -304,10 +304,22 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public override string? CashItemLabel { get; set; }
 
         /// <summary>
+        /// 컬러링 프리즘 적용 여부 (0:미적용, 1:적용)
+        /// </summary>
+        [JsonProperty("coloring_prism_flag")]
+        public string? ColoringPrismFlag { get; set; }
+
+        /// <summary>
         /// 캐시 장비 컬러링프리즘 정보
         /// </summary>
         [JsonProperty("cash_item_coloring_prism")]
         public override CharacterCashItemEquipmentColoringPrismDTO? CashItemColoringPrism { get; set; }
+
+        /// <summary>
+        /// 이펙트 프리즘 적용 여부 (0:미적용, 1:적용)
+        /// </summary>
+        [JsonProperty("effect_prism_flag")]
+        public string? EffectPrismFlag { get; set; }
 
         /// <summary>
         /// 캐시 장비(무기) 이펙트 프리즘 정보

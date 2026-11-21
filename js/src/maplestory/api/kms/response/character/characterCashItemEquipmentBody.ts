@@ -24,7 +24,9 @@ export type CharacterCashItemEquipmentPresetBody = {
   date_expire: string | null;
   date_option_expire: string | null;
   cash_item_label: string | null;
+  coloring_prism_flag: string | null;
   cash_item_coloring_prism: CharacterCashItemEquipmentColoringPrismBody | null;
+  effect_prism_flag: string | null;
   cash_item_effect_prism: CharacterCashItemEquipmentEffectPrismBody | null;
   item_gender: string | null;
   skills: string[];

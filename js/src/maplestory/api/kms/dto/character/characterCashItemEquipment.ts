@@ -285,9 +285,19 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
   public override cashItemLabel: string | null;
 
   /**
+   * 컬러링 프리즘 적용 여부 (0:미적용, 1:적용)
+   */
+  public coloringPrismFlag: string | null;
+
+  /**
    * 캐시 장비 컬러링프리즘 정보
    */
   public override cashItemColoringPrism: CharacterCashItemEquipmentColoringPrismDto | null;
+
+  /**
+   * 이펙트 프리즘 적용 여부 (0:미적용, 1:적용)
+   */
+  public effectPrismFlag: string | null;
 
   /**
    * 캐시 장비(무기) 이펙트 프리즘 정보
@@ -327,7 +337,9 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       date_expire,
       date_option_expire,
       cash_item_label,
+      coloring_prism_flag,
       cash_item_coloring_prism,
+      effect_prism_flag,
       cash_item_effect_prism,
       item_gender,
       skills,
@@ -344,9 +356,11 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       (option) => new CharacterCashItemEquipmentOptionDto(option),
     );
     this.cashItemLabel = cash_item_label;
+    this.coloringPrismFlag = coloring_prism_flag;
     this.cashItemColoringPrism = cash_item_coloring_prism
       ? new CharacterCashItemEquipmentColoringPrismDto(cash_item_coloring_prism)
       : null;
+    this.effectPrismFlag = effect_prism_flag;
     this.cashItemEffectPrism = cash_item_effect_prism
       ? new CharacterCashItemEquipmentEffectPrismDto(cash_item_effect_prism)
       : null;
