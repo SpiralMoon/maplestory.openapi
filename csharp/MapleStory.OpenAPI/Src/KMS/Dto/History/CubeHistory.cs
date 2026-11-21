@@ -89,13 +89,13 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// <summary>
         /// 천장에 도달하여 확정 등급 상승한 여부
         /// </summary>
-        [JsonProperty("upgradeGuarantee")]
+        [JsonProperty("upgrade_guarantee")]
         public bool UpgradeGuarantee { get; set; }
 
         /// <summary>
         /// 현재까지 쌓은 스택
         /// </summary>
-        [JsonProperty("upgradeGuaranteeCount")]
+        [JsonProperty("upgrade_guarantee_count")]
         public int UpgradeGuaranteeCount { get; set; }
 
         /// <summary>

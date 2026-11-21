@@ -91,13 +91,13 @@ public class PotentialHistoryDTO {
     /**
      * 천장에 도달하여 확정 등급 상승한 여부
      */
-    @JsonProperty("upgradeGuarantee")
+    @JsonProperty("upgrade_guarantee")
     private boolean upgradeGuarantee;
 
     /**
      * 현재까지 쌓은 스택
      */
-    @JsonProperty("upgradeGuaranteeCount")
+    @JsonProperty("upgrade_guarantee_count")
     private int upgradeGuaranteeCount;
 
     /**
