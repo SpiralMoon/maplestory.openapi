@@ -128,10 +128,10 @@ export abstract class CharacterItemEquipmentTotalOptionDto {
 export abstract class CharacterItemEquipmentMedalShapeDto {
   public abstract medalShapeName: string;
   public abstract medalShapeIcon: string;
-  public abstract medalShapeDescription: string;
+  public abstract medalShapeDescription: string | null;
   public abstract medalShapeChangedName: string;
   public abstract medalShapeChangedIcon: string;
-  public abstract medalShapeChangedDescription: string;
+  public abstract medalShapeChangedDescription: string | null;
 }
 
 export abstract class CharacterItemEquipmentDragonInfoDto {

@@ -87,7 +87,7 @@ class CharacterAndroidEquipmentPreset(BaseModel, BaseCharacterAndroidEquipmentPr
         android_name (str): Android name
         android_nickname (str): Android nickname
         android_icon (str): Android icon
-        android_description (str): Android item description
+        android_description (str or None): Android item description
         android_gender (str or None): Android gender
         android_grade (str): Android grade
         android_hair (CharacterAndroidEquipmentHair): Android hair information
@@ -100,7 +100,7 @@ class CharacterAndroidEquipmentPreset(BaseModel, BaseCharacterAndroidEquipmentPr
     android_name: str
     android_nickname: str
     android_icon: str
-    android_description: str
+    android_description: str | None
     android_gender: str | None
     android_grade: str
     android_hair: CharacterAndroidEquipmentHair

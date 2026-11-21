@@ -237,7 +237,7 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// Medal description registered in the appearance settings
         /// </summary>
         [JsonProperty("medal_shape_description")]
-        public override string MedalShapeDescription { get; set; }
+        public override string? MedalShapeDescription { get; set; }
 
         /// <summary>
         /// Fusion Anvil-applied medal equipment name registered in the appearance settings
@@ -255,7 +255,7 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// Fusion Anvil-applied medal description registered in the appearance settings
         /// </summary>
         [JsonProperty("medal_shape_changed_description")]
-        public override string MedalShapeChangedDescription { get; set; }
+        public override string? MedalShapeChangedDescription { get; set; }
     }
 
     /// <summary>

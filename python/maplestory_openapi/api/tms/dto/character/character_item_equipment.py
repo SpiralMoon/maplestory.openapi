@@ -546,17 +546,17 @@ class CharacterItemEquipmentMedalShape(BaseModel, BaseCharacterItemEquipmentMeda
     Attributes:
         medal_shape_name(str): 外型設定中已登錄勳章的道具名稱
         medal_shape_icon(str): 外型設定中已登錄勳章的圖示
-        medal_shape_description(str): 外型設定中已登錄勳章的描述
+        medal_shape_description(str or None): 外型設定中已登錄勳章的描述
         medal_shape_changed_name(str): 外型設定中已登錄勳章的鐵砧套用道具名稱
         medal_shape_changed_icon(str): 外型設定中已登錄勳章的鐵砧套用圖示
-        medal_shape_changed_description(str): 外型設定中已登錄勳章的鐵砧套用勳章說明
+        medal_shape_changed_description(str or None): 外型設定中已登錄勳章的鐵砧套用勳章說明
     """
     medal_shape_name: str
     medal_shape_icon: str
-    medal_shape_description: str
+    medal_shape_description: str | None
     medal_shape_changed_name: str
     medal_shape_changed_icon: str
-    medal_shape_changed_description: str
+    medal_shape_changed_description: str | None
 
 
 class CharacterItemEquipment(BaseModel, BaseCharacterItemEquipment):

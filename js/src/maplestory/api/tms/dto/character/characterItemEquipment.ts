@@ -236,7 +236,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * 外型設定中已登錄勳章的描述
    */
-  public override medalShapeDescription: string;
+  public override medalShapeDescription: string | null;
 
   /**
    * 外型設定中已登錄勳章的鐵砧套用道具名稱
@@ -251,7 +251,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * 外型設定中已登錄勳章的鐵砧套用勳章說明
    */
-  public override medalShapeChangedDescription: string;
+  public override medalShapeChangedDescription: string | null;
 
   constructor(obj: CharacterItemEquipmentMedalShapeBody) {
     super();

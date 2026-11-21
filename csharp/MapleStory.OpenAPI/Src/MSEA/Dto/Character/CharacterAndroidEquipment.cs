@@ -286,7 +286,7 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// Android item description
         /// </summary>
         [JsonProperty("android_description")]
-        public override string AndroidDescription { get; set; }
+        public override string? AndroidDescription { get; set; }
 
         /// <summary>
         /// Android gender

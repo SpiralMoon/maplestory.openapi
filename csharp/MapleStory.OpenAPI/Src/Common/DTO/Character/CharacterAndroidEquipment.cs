@@ -59,7 +59,7 @@
         public abstract string AndroidName { get; set; }
         public abstract string AndroidNickname { get; set; }
         public abstract string AndroidIcon { get; set; }
-        public abstract string AndroidDescription { get; set; }
+        public abstract string? AndroidDescription { get; set; }
         public abstract string? AndroidGender { get; set; }
         public abstract string AndroidGrade { get; set; }
         public abstract TCharacterAndroidEquipmentHair AndroidHair { get; set; }

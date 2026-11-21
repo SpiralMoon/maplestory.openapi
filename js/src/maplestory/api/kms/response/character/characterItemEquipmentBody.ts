@@ -229,8 +229,8 @@ export type CharacterItemEquipmentTitlePresetBody = {
 export type CharacterItemEquipmentMedalShapeBody = {
   medal_shape_name: string;
   medal_shape_icon: string;
-  medal_shape_description: string;
+  medal_shape_description: string | null;
   medal_shape_changed_name: string;
   medal_shape_changed_icon: string;
-  medal_shape_changed_description: string;
+  medal_shape_changed_description: string | null;
 };

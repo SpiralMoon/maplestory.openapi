@@ -590,17 +590,17 @@ class CharacterItemEquipmentMedalShape(BaseModel, BaseCharacterItemEquipmentMeda
     Attributes:
         medal_shape_name(str): 외형 설정에 등록한 훈장 장비 명
         medal_shape_icon(str): 외형 설정에 등록한 훈장 아이콘
-        medal_shape_description(str): 외형 설정에 등록한 훈장 설명
+        medal_shape_description(str or None): 외형 설정에 등록한 훈장 설명
         medal_shape_changed_name(str): 외형 설정에 등록한 훈장의 모루 적용 장비 명
         medal_shape_changed_icon(str): 외형 설정에 등록한 훈장의 모루 적용 아이콘
-        medal_shape_changed_description(str): 외형 설정에 등록한 훈장의 모루 적용 훈장 설명
+        medal_shape_changed_description(str or None): 외형 설정에 등록한 훈장의 모루 적용 훈장 설명
     """
     medal_shape_name: str
     medal_shape_icon: str
-    medal_shape_description: str
+    medal_shape_description: str | None
     medal_shape_changed_name: str
     medal_shape_changed_icon: str
-    medal_shape_changed_description: str
+    medal_shape_changed_description: str | None
 
 
 class CharacterItemEquipment(BaseModel, BaseCharacterItemEquipment):

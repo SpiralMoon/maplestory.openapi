@@ -546,17 +546,17 @@ class CharacterItemEquipmentMedalShape(BaseModel, BaseCharacterItemEquipmentMeda
     Attributes:
         medal_shape_name(str): Medal equipment name registered in the appearance settings
         medal_shape_icon(str): Medal icon registered in the appearance settings
-        medal_shape_description(str): Medal description registered in the appearance settings
+        medal_shape_description(str or None): Medal description registered in the appearance settings
         medal_shape_changed_name(str): Fusion Anvil-applied medal equipment name registered in the appearance settings
         medal_shape_changed_icon(str): Fusion Anvil-applied medal icon registered in the appearance settings
-        medal_shape_changed_description(str): Fusion Anvil-applied medal description registered in the appearance settings
+        medal_shape_changed_description(str or None): Fusion Anvil-applied medal description registered in the appearance settings
     """
     medal_shape_name: str
     medal_shape_icon: str
-    medal_shape_description: str
+    medal_shape_description: str | None
     medal_shape_changed_name: str
     medal_shape_changed_icon: str
-    medal_shape_changed_description: str
+    medal_shape_changed_description: str | None
 
 
 class CharacterItemEquipment(BaseModel, BaseCharacterItemEquipment):

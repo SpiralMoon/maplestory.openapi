@@ -357,7 +357,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * 외형 설정에 등록한 훈장 설명
    */
-  public override medalShapeDescription: string;
+  public override medalShapeDescription: string | null;
 
   /**
    * 외형 설정에 등록한 훈장의 모루 적용 장비 명
@@ -372,7 +372,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * 외형 설정에 등록한 훈장의 모루 적용 훈장 설명
    */
-  public override medalShapeChangedDescription: string;
+  public override medalShapeChangedDescription: string | null;
 
   constructor(obj: CharacterItemEquipmentMedalShapeBody) {
     super();

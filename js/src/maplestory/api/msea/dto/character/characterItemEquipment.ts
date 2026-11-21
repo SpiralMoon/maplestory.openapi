@@ -236,7 +236,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * Medal description registered in the appearance settings
    */
-  public override medalShapeDescription: string;
+  public override medalShapeDescription: string | null;
 
   /**
    * Fusion Anvil-applied medal equipment name registered in the appearance settings
@@ -251,7 +251,7 @@ export class CharacterItemEquipmentMedalShapeDto extends base.CharacterItemEquip
   /**
    * Fusion Anvil-applied medal description registered in the appearance settings
    */
-  public override medalShapeChangedDescription: string;
+  public override medalShapeChangedDescription: string | null;
 
   constructor(obj: CharacterItemEquipmentMedalShapeBody) {
     super();

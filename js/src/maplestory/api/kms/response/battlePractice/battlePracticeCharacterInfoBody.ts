@@ -327,7 +327,7 @@ export type BattlePracticeCharacterItemStarforceOptionBody = {
 export type BattlePracticeCharacterItemTitleBody = {
   title_name: string;
   title_icon: string;
-  title_description: string;
+  title_description: string | null;
   date_expire: string | null;
   date_option_expire: string | null;
   title_shape_name: string | null;

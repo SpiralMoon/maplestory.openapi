@@ -1863,7 +1863,7 @@ export class BattlePracticeCharacterItemTitleDto {
   /**
    * 칭호 설명
    */
-  public titleDescription: string;
+  public titleDescription: string | null;
 
   /**
    * 칭호 유효 기간 (KST)

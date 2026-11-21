@@ -39,10 +39,10 @@
     {
         public abstract string MedalShapeName { get; set; }
         public abstract string MedalShapeIcon { get; set; }
-        public abstract string MedalShapeDescription { get; set; }
+        public abstract string? MedalShapeDescription { get; set; }
         public abstract string MedalShapeChangedName { get; set; }
         public abstract string MedalShapeChangedIcon { get; set; }
-        public abstract string MedalShapeChangedDescription { get; set; }
+        public abstract string? MedalShapeChangedDescription { get; set; }
     }
 
     public abstract class CharacterItemEquipmentAddOptionDTO

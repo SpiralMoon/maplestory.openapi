@@ -47,7 +47,7 @@ export abstract class CharacterAndroidEquipmentPresetDto {
   public abstract androidName: string;
   public abstract androidNickname: string;
   public abstract androidIcon: string;
-  public abstract androidDescription: string;
+  public abstract androidDescription: string | null;
   public abstract androidGender: string | null;
   public abstract androidGrade: string;
   public abstract androidHair: CharacterAndroidEquipmentHairDto;

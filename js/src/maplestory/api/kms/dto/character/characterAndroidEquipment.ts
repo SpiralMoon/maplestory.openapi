@@ -325,7 +325,7 @@ export class CharacterAndroidEquipmentPresetDto extends base.CharacterAndroidEqu
   /**
    * 안드로이드 아이템 설명
    */
-  public override androidDescription: string;
+  public override androidDescription: string | null;
 
   /**
    * 안드로이드 성별

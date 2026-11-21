@@ -87,7 +87,7 @@ class CharacterAndroidEquipmentPreset(BaseModel, BaseCharacterAndroidEquipmentPr
         android_name (str): 機器人名稱
         android_nickname (str): 機器人暱稱
         android_icon (str): 機器人圖示
-        android_description (str): 機器人道具描述
+        android_description (str or None): 機器人道具描述
         android_gender (str or None): 機器人性別
         android_grade (str): 機器人階級
         android_hair (CharacterAndroidEquipmentHair): 機器人髮型資訊
@@ -100,7 +100,7 @@ class CharacterAndroidEquipmentPreset(BaseModel, BaseCharacterAndroidEquipmentPr
     android_name: str
     android_nickname: str
     android_icon: str
-    android_description: str
+    android_description: str | None
     android_gender: str | None
     android_grade: str
     android_hair: CharacterAndroidEquipmentHair

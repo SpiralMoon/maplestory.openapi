@@ -47,7 +47,7 @@ export type CharacterAndroidEquipmentPresetBody = {
   android_name: string;
   android_nickname: string;
   android_icon: string;
-  android_description: string;
+  android_description: string | null;
   android_gender: string | null;
   android_grade: string;
   android_hair: CharacterAndroidEquipmentHairBody;

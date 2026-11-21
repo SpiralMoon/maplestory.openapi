@@ -1712,7 +1712,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 칭호 설명
         /// </summary>
         [JsonProperty("title_description")]
-        public string TitleDescription { get; set; }
+        public string? TitleDescription { get; set; }
 
         /// <summary>
         /// 칭호 유효 기간 (KST)

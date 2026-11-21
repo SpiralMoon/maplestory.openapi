@@ -29,7 +29,7 @@ class CharacterAndroidEquipmentPreset:
     android_name: str
     android_nickname: str
     android_icon: str
-    android_description: str
+    android_description: str | None
     android_gender: str | None
     android_grade: str
     android_hair: CharacterAndroidEquipmentHair

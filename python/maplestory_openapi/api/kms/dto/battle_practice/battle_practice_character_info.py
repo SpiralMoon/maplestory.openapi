@@ -643,7 +643,7 @@ class BattlePracticeCharacterItemTitle(BaseModel):
     Attributes:
         title_name (str): 칭호 장비 명
         title_icon (str): 칭호 아이콘
-        title_description (str): 칭호 설명
+        title_description (str or None): 칭호 설명
         date_expire (datetime or None): 칭호 유효 기간 (KST)
         date_option_expire (datetime or None): 칭호 옵션 유효 기간 (expired:만료, null:무제한) (KST)
         title_shape_name (str or None): 외형 설정에 등록한 칭호 장비 명
@@ -652,7 +652,7 @@ class BattlePracticeCharacterItemTitle(BaseModel):
     """
     title_name: str
     title_icon: str
-    title_description: str
+    title_description: str | None
     date_expire: datetime | None
     date_option_expire: datetime | None
     title_shape_name: str | None

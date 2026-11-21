@@ -286,7 +286,7 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// 機器人道具描述
         /// </summary>
         [JsonProperty("android_description")]
-        public override string AndroidDescription { get; set; }
+        public override string? AndroidDescription { get; set; }
 
         /// <summary>
         /// 機器人性別

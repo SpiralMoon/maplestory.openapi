@@ -362,7 +362,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 외형 설정에 등록한 훈장 설명
         /// </summary>
         [JsonProperty("medal_shape_description")]
-        public override string MedalShapeDescription { get; set; }
+        public override string? MedalShapeDescription { get; set; }
 
         /// <summary>
         /// 외형 설정에 등록한 훈장의 모루 적용 장비 명
@@ -380,7 +380,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 외형 설정에 등록한 훈장의 모루 적용 훈장 설명
         /// </summary>
         [JsonProperty("medal_shape_changed_description")]
-        public override string MedalShapeChangedDescription { get; set; }
+        public override string? MedalShapeChangedDescription { get; set; }
     }
 
     /// <summary>

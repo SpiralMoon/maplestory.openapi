@@ -286,7 +286,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 안드로이드 아이템 설명
         /// </summary>
         [JsonProperty("android_description")]
-        public override string AndroidDescription { get; set; }
+        public override string? AndroidDescription { get; set; }
 
         /// <summary>
         /// 안드로이드 성별

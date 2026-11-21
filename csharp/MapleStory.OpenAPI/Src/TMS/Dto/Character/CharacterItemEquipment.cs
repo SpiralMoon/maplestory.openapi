@@ -236,7 +236,7 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// 外型設定中已登錄勳章的描述
         /// </summary>
         [JsonProperty("medal_shape_description")]
-        public override string MedalShapeDescription { get; set; }
+        public override string? MedalShapeDescription { get; set; }
 
         /// <summary>
         /// 外型設定中已登錄勳章的鐵砧套用道具名稱
@@ -254,7 +254,7 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// 外型設定中已登錄勳章的鐵砧套用勳章說明
         /// </summary>
         [JsonProperty("medal_shape_changed_description")]
-        public override string MedalShapeChangedDescription { get; set; }
+        public override string? MedalShapeChangedDescription { get; set; }
     }
 
     /// <summary>

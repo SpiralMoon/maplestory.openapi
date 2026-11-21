@@ -225,10 +225,10 @@ class CharacterItemEquipmentTitle:
 class CharacterItemEquipmentMedalShape:
     medal_shape_name: str
     medal_shape_icon: str
-    medal_shape_description: str
+    medal_shape_description: str | None
     medal_shape_changed_name: str
     medal_shape_changed_icon: str
-    medal_shape_changed_description: str
+    medal_shape_changed_description: str | None
 
 
 class CharacterItemEquipment:
