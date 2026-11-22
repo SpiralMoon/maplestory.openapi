@@ -2,6 +2,7 @@ import * as base from '../../../common/dto/character/characterCashItemEquipment'
 import {
   CharacterCashItemEquipmentBody,
   CharacterCashItemEquipmentColoringPrismBody,
+  CharacterCashItemEquipmentCustomOriginBody,
   CharacterCashItemEquipmentEffectPrismBody,
   CharacterCashItemEquipmentOptionBody,
   CharacterCashItemEquipmentPresetBody,
@@ -336,6 +337,11 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
    */
   public emotion_name: string | null;
 
+  /**
+   * 커스텀 오리진 정보
+   */
+  public customOrigin: CharacterCashItemEquipmentCustomOriginDto[];
+
   constructor(obj: CharacterCashItemEquipmentPresetBody) {
     super();
 
@@ -357,6 +363,7 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       skills,
       freestyle_flag,
       emotion_name,
+      custom_origin,
     } = obj;
 
     this.cashItemEquipmentPart = cash_item_equipment_part;
@@ -380,6 +387,9 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
     this.skills = skills;
     this.freestyleFlag = freestyle_flag;
     this.emotion_name = emotion_name;
+    this.customOrigin = (custom_origin ?? []).map(
+      (origin) => new CharacterCashItemEquipmentCustomOriginDto(origin),
+    );
 
     if (date_expire === 'expired') {
       this.isExpired = true;
@@ -401,5 +411,33 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
    */
   public get isFreestyleFlag() {
     return this.freestyleFlag === '1';
+  }
+}
+
+/**
+ * 커스텀 오리진 정보
+ */
+export class CharacterCashItemEquipmentCustomOriginDto {
+  /**
+   * 커스텀 오리진 번호
+   */
+  public customOriginNo: number;
+
+  /**
+   * x축 위치
+   */
+  public x: string;
+
+  /**
+   * y축 위치
+   */
+  public y: string;
+
+  constructor(obj: CharacterCashItemEquipmentCustomOriginBody) {
+    const { custom_origin_no, x, y } = obj;
+
+    this.customOriginNo = custom_origin_no;
+    this.x = x;
+    this.y = y;
   }
 }

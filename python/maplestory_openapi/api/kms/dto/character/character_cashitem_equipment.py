@@ -43,6 +43,20 @@ class CharacterCashitemEquipmentEffectPrism(BaseModel):
     black_inclusive_flag: str | None
 
 
+class CharacterCashitemEquipmentCustomOrigin(BaseModel):
+    """
+    커스텀 오리진 정보
+
+    Attributes:
+        custom_origin_no (int): 커스텀 오리진 번호
+        x (str): x축 위치
+        y (str): y축 위치
+    """
+    custom_origin_no: int
+    x: str
+    y: str
+
+
 class CharacterCashitemEquipmentOption(BaseModel, BaseCharacterCashitemEquipmentOption):
     """
     캐릭터 캐시 장비 옵션
@@ -79,6 +93,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
         skills (list[str]): 스킬명
         freestyle_flag (str or None): 프리스타일 쿠폰 적용 여부 (0:미적용, 1:적용)
         emotion_name (str or None): 표정 합성 정보
+        custom_origin (list[CharacterCashitemEquipmentCustomOrigin]): 커스텀 오리진 정보
     """
     cash_item_equipment_part: str
     cash_item_equipment_slot: str
@@ -99,6 +114,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
     skills: list[str]
     freestyle_flag: str | None
     emotion_name: str | None
+    custom_origin: list[CharacterCashitemEquipmentCustomOrigin]
 
     @property
     def is_freestyle_flag(self) -> bool:
@@ -118,7 +134,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
             values["date_option_expire"] = None
         return values
 
-    @field_validator("cash_item_option", "skills", mode="before")
+    @field_validator("cash_item_option", "skills", "custom_origin", mode="before")
     @classmethod
     def null_as_empty(cls, v):
         if v is None:

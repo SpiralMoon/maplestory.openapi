@@ -32,6 +32,7 @@ export type CharacterCashItemEquipmentPresetBody = {
   skills: string[];
   freestyle_flag: string | null;
   emotion_name: string | null;
+  custom_origin: CharacterCashItemEquipmentCustomOriginBody[];
 };
 
 export type CharacterCashItemEquipmentOptionBody = {
@@ -53,4 +54,10 @@ export type CharacterCashItemEquipmentEffectPrismBody = {
   saturation: number;
   value: number;
   black_inclusive_flag: string | null;
+};
+
+export type CharacterCashItemEquipmentCustomOriginBody = {
+  custom_origin_no: number;
+  x: string;
+  y: string;
 };

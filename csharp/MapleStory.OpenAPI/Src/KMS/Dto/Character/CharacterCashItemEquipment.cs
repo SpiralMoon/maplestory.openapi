@@ -365,11 +365,42 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public string? EmotionName { get; set; }
 
         /// <summary>
+        /// 커스텀 오리진 정보
+        /// </summary>
+        [JsonProperty("custom_origin")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterCashItemEquipmentCustomOriginDTO> CustomOrigin { get; set; } = new();
+
+        /// <summary>
         /// 프리스타일 쿠폰 적용 여부
         /// </summary>
         public bool IsFreestyleFlag
         {
             get => this.FreestyleFlag == "1";
         }
+    }
+
+    /// <summary>
+    /// 커스텀 오리진 정보
+    /// </summary>
+    public class CharacterCashItemEquipmentCustomOriginDTO
+    {
+        /// <summary>
+        /// 커스텀 오리진 번호
+        /// </summary>
+        [JsonProperty("custom_origin_no")]
+        public long CustomOriginNo { get; set; }
+
+        /// <summary>
+        /// x축 위치
+        /// </summary>
+        [JsonProperty("x")]
+        public string? X { get; set; }
+
+        /// <summary>
+        /// y축 위치
+        /// </summary>
+        [JsonProperty("y")]
+        public string? Y { get; set; }
     }
 }

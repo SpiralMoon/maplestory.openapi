@@ -128,6 +128,13 @@ public class CharacterCashItemEquipmentPresetDTO implements dev.spiralmoon.maple
     private String emotionName;
 
     /**
+     * 커스텀 오리진 정보
+     */
+    @JsonProperty("custom_origin")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<CharacterCashItemEquipmentCustomOriginDTO> customOrigin;
+
+    /**
      * 캐시 장비 유효 기간 (KST)
      */
     public ZonedDateTime getDateExpire() {
