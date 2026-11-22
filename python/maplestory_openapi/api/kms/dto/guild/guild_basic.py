@@ -35,7 +35,8 @@ class GuildBasic(BaseModel, BaseGuildBasic):
         guild_fame (int): 길드 명성치
         guild_point (int): 길드 포인트(GP)
         guild_master_name (str): 길드 마스터 캐릭터 명
-        guild_member_count (int): 길드원 수
+        guild_member_count (int): 길드 캐릭터 전체 수
+        guild_user_count (int or None): 길드원 수
         guild_member (list[str]): 길드원 목록
         guild_skill (list[GuildSkill]): 길드 스킬 목록
         guild_noblesse_skill (list[GuildSkill]): 노블레스 스킬 목록
@@ -48,6 +49,7 @@ class GuildBasic(BaseModel, BaseGuildBasic):
     guild_point: int
     guild_master_name: str
     guild_member_count: int
+    guild_user_count: int | None
     guild_member: list[str]
     guild_skill: list[GuildSkill]
     guild_noblesse_skill: list[GuildSkill]

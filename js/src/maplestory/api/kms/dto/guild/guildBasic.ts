@@ -44,9 +44,14 @@ export class GuildBasicDto extends base.GuildBasicDto {
   public override guildMasterName: string;
 
   /**
-   * 길드원 수
+   * 길드 캐릭터 전체 수
    */
   public override guildMemberCount: number;
+
+  /**
+   * 길드원 수
+   */
+  public guildUserCount: number | null;
 
   /**
    * 길드원 목록
@@ -75,6 +80,7 @@ export class GuildBasicDto extends base.GuildBasicDto {
       guild_point,
       guild_master_name,
       guild_member_count,
+      guild_user_count,
       guild_member,
       guild_skill,
       guild_noblesse_skill,
@@ -88,6 +94,7 @@ export class GuildBasicDto extends base.GuildBasicDto {
     this.guildPoint = guild_point;
     this.guildMasterName = guild_master_name;
     this.guildMemberCount = guild_member_count;
+    this.guildUserCount = guild_user_count;
     this.guildMember = guild_member;
     this.guildSkill = guild_skill.map((skill) => new GuildSkillDto(skill));
     this.guildNoblesseSkill = guild_noblesse_skill.map(

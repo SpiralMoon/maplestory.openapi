@@ -63,10 +63,16 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public override string GuildMasterName { get; set; }
 
         /// <summary>
-        /// 길드원 수
+        /// 길드 캐릭터 전체 수
         /// </summary>
         [JsonProperty("guild_member_count")]
         public override long GuildMemberCount { get; set; }
+
+        /// <summary>
+        /// 길드원 수
+        /// </summary>
+        [JsonProperty("guild_user_count")]
+        public long? GuildUserCount { get; set; }
 
         /// <summary>
         /// 길드원 목록

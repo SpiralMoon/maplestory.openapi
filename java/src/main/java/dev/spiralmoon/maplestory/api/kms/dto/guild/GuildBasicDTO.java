@@ -64,10 +64,16 @@ public class GuildBasicDTO implements dev.spiralmoon.maplestory.api.common.dto.g
     private String guildMasterName;
 
     /**
-     * 길드원 수
+     * 길드 캐릭터 전체 수
      */
     @JsonProperty("guild_member_count")
     private long guildMemberCount;
+
+    /**
+     * 길드원 수
+     */
+    @JsonProperty("guild_user_count")
+    private Long guildUserCount;
 
     /**
      * 길드원 목록

@@ -7,6 +7,7 @@ export type GuildBasicBody = {
   guild_point: number;
   guild_master_name: string;
   guild_member_count: number;
+  guild_user_count: number | null;
   guild_member: string[];
   guild_skill: GuildSkillBody[];
   guild_noblesse_skill: GuildSkillBody[];
