@@ -217,6 +217,30 @@ public class CharacterItemEquipmentInfoDTO implements dev.spiralmoon.maplestory.
     private String soulOption;
 
     /**
+     * 靈魂武器階級
+     */
+    @JsonProperty("soul_weapon_grade")
+    private String soulWeaponGrade;
+
+    /**
+     * 靈魂武器等級
+     */
+    @JsonProperty("soul_weapon_level")
+    private String soulWeaponLevel;
+
+    /**
+     * 靈魂武器共鳴效果
+     */
+    @JsonProperty("soul_weapon_power_increase")
+    private String soulWeaponPowerIncrease;
+
+    /**
+     * 靈魂武器烙印屬性
+     */
+    @JsonProperty("soul_weapon_option")
+    private String soulWeaponOption;
+
+    /**
      * 道具其他選項資訊
      */
     @JsonProperty("item_etc_option")

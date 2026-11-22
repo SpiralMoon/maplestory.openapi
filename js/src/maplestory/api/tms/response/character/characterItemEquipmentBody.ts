@@ -46,6 +46,10 @@ export type CharacterItemEquipmentInfoBody = {
   scroll_upgradeable_count: string;
   soul_name: string | null;
   soul_option: string | null;
+  soul_weapon_grade: string | null;
+  soul_weapon_level: string | null;
+  soul_weapon_power_increase: string | null;
+  soul_weapon_option: string | null;
   item_etc_option: CharacterItemEquipmentEtcOptionBody;
   starforce: string;
   starforce_scroll_flag: string;

@@ -1574,6 +1574,26 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
   public override soulOption: string | null;
 
   /**
+   * 靈魂武器階級
+   */
+  public soulWeaponGrade: string | null;
+
+  /**
+   * 靈魂武器等級
+   */
+  public soulWeaponLevel: string | null;
+
+  /**
+   * 靈魂武器共鳴效果
+   */
+  public soulWeaponPowerIncrease: string | null;
+
+  /**
+   * 靈魂武器烙印屬性
+   */
+  public soulWeaponOption: string | null;
+
+  /**
    * 道具其他選項資訊
    */
   public override itemEtcOption: CharacterItemEquipmentEtcOptionDto;
@@ -1649,6 +1669,10 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
       scroll_upgradeable_count,
       soul_name,
       soul_option,
+      soul_weapon_grade,
+      soul_weapon_level,
+      soul_weapon_power_increase,
+      soul_weapon_option,
       item_etc_option,
       starforce,
       starforce_scroll_flag,
@@ -1698,6 +1722,10 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
     this.scrollUpgradeableCount = scroll_upgradeable_count;
     this.soulName = soul_name;
     this.soulOption = soul_option;
+    this.soulWeaponGrade = soul_weapon_grade;
+    this.soulWeaponLevel = soul_weapon_level;
+    this.soulWeaponPowerIncrease = soul_weapon_power_increase;
+    this.soulWeaponOption = soul_weapon_option;
     this.itemEtcOption = new CharacterItemEquipmentEtcOptionDto(
       item_etc_option,
     );

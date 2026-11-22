@@ -268,6 +268,10 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
         scroll_upgradeable_count (str): 道具可升級次數
         soul_name (str or None): 靈魂名稱
         soul_option (str or None): 靈魂選項
+        soul_weapon_grade (str or None): 靈魂武器階級
+        soul_weapon_level (str or None): 靈魂武器等級
+        soul_weapon_power_increase (str or None): 靈魂武器共鳴效果
+        soul_weapon_option (str or None): 靈魂武器烙印屬性
         item_etc_option (CharacterItemEquipmentEtcOption): 道具其他選項資訊
         starforce (str): 強化階級
         starforce_scroll_flag (str): 驚奇裝備強化卷軸 (true：已使用，false：未使用)
@@ -309,6 +313,10 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
     scroll_upgradeable_count: str
     soul_name: str | None
     soul_option: str | None
+    soul_weapon_grade: str | None
+    soul_weapon_level: str | None
+    soul_weapon_power_increase: str | None
+    soul_weapon_option: str | None
     item_etc_option: CharacterItemEquipmentEtcOption
     starforce: str
     starforce_scroll_flag: str

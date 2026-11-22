@@ -1430,6 +1430,30 @@ namespace MapleStory.OpenAPI.TMS.DTO
         public override string? SoulOption { get; set; }
 
         /// <summary>
+        /// 靈魂武器階級
+        /// </summary>
+        [JsonProperty("soul_weapon_grade")]
+        public string? SoulWeaponGrade { get; set; }
+
+        /// <summary>
+        /// 靈魂武器等級
+        /// </summary>
+        [JsonProperty("soul_weapon_level")]
+        public string? SoulWeaponLevel { get; set; }
+
+        /// <summary>
+        /// 靈魂武器共鳴效果
+        /// </summary>
+        [JsonProperty("soul_weapon_power_increase")]
+        public string? SoulWeaponPowerIncrease { get; set; }
+
+        /// <summary>
+        /// 靈魂武器烙印屬性
+        /// </summary>
+        [JsonProperty("soul_weapon_option")]
+        public string? SoulWeaponOption { get; set; }
+
+        /// <summary>
         /// 道具其他選項資訊
         /// </summary>
         [JsonProperty("item_etc_option")]
