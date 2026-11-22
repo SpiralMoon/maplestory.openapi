@@ -38,4 +38,10 @@ public class CharacterCashItemEquipmentEffectPrismDTO {
      */
     @JsonProperty("value")
     private long value;
+
+    /**
+     * 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
+     */
+    @JsonProperty("black_inclusive_flag")
+    private String blackInclusiveFlag;
 }

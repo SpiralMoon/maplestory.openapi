@@ -155,15 +155,21 @@ export class CharacterCashItemEquipmentColoringPrismDto extends base.CharacterCa
    */
   public override value: number;
 
+  /**
+   * 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
+   */
+  public blackInclusiveFlag: string | null;
+
   constructor(obj: CharacterCashItemEquipmentColoringPrismBody) {
     super();
 
-    const { color_range, hue, saturation, value } = obj;
+    const { color_range, hue, saturation, value, black_inclusive_flag } = obj;
 
     this.colorRange = color_range;
     this.hue = hue;
     this.saturation = saturation;
     this.value = value;
+    this.blackInclusiveFlag = black_inclusive_flag;
   }
 }
 
@@ -191,13 +197,19 @@ export class CharacterCashItemEquipmentEffectPrismDto {
    */
   public value: number;
 
+  /**
+   * 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
+   */
+  public blackInclusiveFlag: string | null;
+
   constructor(obj: CharacterCashItemEquipmentEffectPrismBody) {
-    const { color_range, hue, saturation, value } = obj;
+    const { color_range, hue, saturation, value, black_inclusive_flag } = obj;
 
     this.colorRange = color_range;
     this.hue = hue;
     this.saturation = saturation;
     this.value = value;
+    this.blackInclusiveFlag = black_inclusive_flag;
   }
 }
 

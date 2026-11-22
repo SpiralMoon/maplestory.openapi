@@ -16,11 +16,13 @@ class CharacterCashitemEquipmentColoringPrism(BaseModel, BaseCharacterCashitemEq
         hue (int): 컬러링프리즘 색상
         saturation (int): 컬러링프리즘 채도
         value (int): 컬러링프리즘 명도
+        black_inclusive_flag (str or None): 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
     """
     color_range: str
     hue: int
     saturation: int
     value: int
+    black_inclusive_flag: str | None
 
 
 class CharacterCashitemEquipmentEffectPrism(BaseModel):
@@ -32,11 +34,13 @@ class CharacterCashitemEquipmentEffectPrism(BaseModel):
         hue (int): 이펙트 프리즘 색상
         saturation (int): 이펙트 프리즘 채도
         value (int): 이펙트 프리즘 명도
+        black_inclusive_flag (str or None): 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
     """
     color_range: str
     hue: int
     saturation: int
     value: int
+    black_inclusive_flag: str | None
 
 
 class CharacterCashitemEquipmentOption(BaseModel, BaseCharacterCashitemEquipmentOption):

@@ -135,6 +135,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("value")]
         public override long Value { get; set; }
+
+        /// <summary>
+        /// 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
+        /// </summary>
+        [JsonProperty("black_inclusive_flag")]
+        public string? BlackInclusiveFlag { get; set; }
     }
 
     /// <summary>
@@ -165,6 +171,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("value")]
         public long Value { get; set; }
+
+        /// <summary>
+        /// 순수한 검은색도 명도 조절에 포함 여부 (0:미포함, 1:포함)
+        /// </summary>
+        [JsonProperty("black_inclusive_flag")]
+        public string? BlackInclusiveFlag { get; set; }
     }
 
     /// <summary>

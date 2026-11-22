@@ -44,6 +44,7 @@ export type CharacterCashItemEquipmentColoringPrismBody = {
   hue: number;
   saturation: number;
   value: number;
+  black_inclusive_flag: string | null;
 };
 
 export type CharacterCashItemEquipmentEffectPrismBody = {
@@ -51,4 +52,5 @@ export type CharacterCashItemEquipmentEffectPrismBody = {
   hue: number;
   saturation: number;
   value: number;
+  black_inclusive_flag: string | null;
 };
