@@ -1922,6 +1922,8 @@ namespace MapleStory.OpenAPI.KMS
 
         /// <summary>
         /// 캐릭터에 대한 스케줄러의 수행 현황 정보를 조회하는 API입니다.
+        /// <para>- 스케줄러 정보는 실시간 조회 및 이전 일자 조회가 가능하며, 조회 요청일 기준 최대 14일 전까지의 데이터만 조회 가능합니다.</para>
+        /// <para>- 스케줄러 정보 중 길드 콘텐츠, 에픽던전, 무릉도장, 보스 콘텐츠 관련 정보는 각 콘텐츠의 완료 시에 갱신되며, 그 외 콘텐츠 및 퀘스트 관련 정보는 캐릭터가 접속 중 및 접속 종료 시 갱신됩니다.</para>
         /// </summary>
         /// <param name="ocid">캐릭터 식별자</param>
         public async Task<SchedulerCharacterStateDTO?> GetSchedulerCharacterState(string ocid)
@@ -1931,6 +1933,8 @@ namespace MapleStory.OpenAPI.KMS
 
         /// <summary>
         /// 캐릭터에 대한 스케줄러의 수행 현황 정보를 조회하는 API입니다.
+        /// <para>- 스케줄러 정보는 실시간 조회 및 이전 일자 조회가 가능하며, 조회 요청일 기준 최대 14일 전까지의 데이터만 조회 가능합니다.</para>
+        /// <para>- 스케줄러 정보 중 길드 콘텐츠, 에픽던전, 무릉도장, 보스 콘텐츠 관련 정보는 각 콘텐츠의 완료 시에 갱신되며, 그 외 콘텐츠 및 퀘스트 관련 정보는 캐릭터가 접속 중 및 접속 종료 시 갱신됩니다.</para>
         /// </summary>
         /// <param name="ocid">캐릭터 식별자</param>
         /// <param name="dateTimeOffset">조회 기준일 (KST)</param>
