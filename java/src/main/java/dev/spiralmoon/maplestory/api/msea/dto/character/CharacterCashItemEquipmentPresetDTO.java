@@ -129,6 +129,13 @@ public class CharacterCashItemEquipmentPresetDTO implements dev.spiralmoon.maple
     }
 
     /**
+     * Skill information granted to the cash equipment
+     */
+    @JsonProperty("skill_info")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<CharacterCashItemEquipmentSkillInfoDTO> skillInfo;
+
+    /**
      * Freestyle Coupon application status (0:not applied, 1:applied)
      */
     @JsonProperty("freestyle_flag")

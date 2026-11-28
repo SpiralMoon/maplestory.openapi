@@ -35,6 +35,18 @@ class CharacterCashitemEquipmentOption(BaseModel, BaseCharacterCashitemEquipment
     option_value: str
 
 
+class CharacterCashitemEquipmentSkillInfo(BaseModel):
+    """
+    Skill information granted to the cash equipment
+
+    Attributes:
+        skill_name (str): Skill name
+        skill_level (int): Skill level
+    """
+    skill_name: str
+    skill_level: int
+
+
 class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipmentPreset):
     """
     Equipped cash item preset information
@@ -53,6 +65,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
         cash_item_label (str or None): Cash equipment label information
         cash_item_coloring_prism (CharacterCashitemEquipmentColoringPrism or None): Cash equipment coloring prism information
         item_gender (str or None): Gender compatibility for item equipment
+        skill_info (list[CharacterCashitemEquipmentSkillInfo]): Skill information granted to the cash equipment
         freestyle_flag (str or None): Freestyle Coupon application status (0:not applied, 1:applied)
     """
     cash_item_equipment_part: str
@@ -68,6 +81,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
     cash_item_label: str | None
     cash_item_coloring_prism: CharacterCashitemEquipmentColoringPrism | None
     item_gender: str | None
+    skill_info: list[CharacterCashitemEquipmentSkillInfo]
     freestyle_flag: str | None
 
     @property
@@ -88,7 +102,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
             values["date_option_expire"] = None
         return values
 
-    @field_validator("cash_item_option", mode="before")
+    @field_validator("cash_item_option", "skill_info", mode="before")
     @classmethod
     def null_as_empty(cls, v):
         if v is None:

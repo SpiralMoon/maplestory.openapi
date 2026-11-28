@@ -4,6 +4,7 @@ import {
   CharacterCashItemEquipmentColoringPrismBody,
   CharacterCashItemEquipmentOptionBody,
   CharacterCashItemEquipmentPresetBody,
+  CharacterCashItemEquipmentSkillInfoBody,
 } from '../../response/character/characterCashItemEquipmentBody';
 
 /**
@@ -260,6 +261,11 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
   public override itemGender: string | null;
 
   /**
+   * Skill information granted to the cash equipment
+   */
+  public skillInfo: CharacterCashItemEquipmentSkillInfoDto[];
+
+  /**
    * Freestyle Coupon application status (0:not applied, 1:applied)
    */
   public override freestyleFlag: string | null;
@@ -279,6 +285,7 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       cash_item_label,
       cash_item_coloring_prism,
       item_gender,
+      skill_info,
       freestyle_flag,
     } = obj;
 
@@ -295,6 +302,9 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       ? new CharacterCashItemEquipmentColoringPrismDto(cash_item_coloring_prism)
       : null;
     this.itemGender = item_gender;
+    this.skillInfo = (skill_info ?? []).map(
+      (skill) => new CharacterCashItemEquipmentSkillInfoDto(skill),
+    );
     this.freestyleFlag = freestyle_flag;
 
     if (date_expire === 'expired') {
@@ -317,5 +327,27 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
    */
   public get isFreestyleFlag() {
     return this.freestyleFlag === '1';
+  }
+}
+
+/**
+ * Skill information granted to the cash equipment
+ */
+export class CharacterCashItemEquipmentSkillInfoDto {
+  /**
+   * Skill name
+   */
+  public skillName: string;
+
+  /**
+   * Skill level
+   */
+  public skillLevel: number;
+
+  constructor(obj: CharacterCashItemEquipmentSkillInfoBody) {
+    const { skill_name, skill_level } = obj;
+
+    this.skillName = skill_name;
+    this.skillLevel = skill_level;
   }
 }

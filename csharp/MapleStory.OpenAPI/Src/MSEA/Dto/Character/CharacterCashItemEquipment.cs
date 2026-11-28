@@ -286,6 +286,13 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         public override string? ItemGender { get; set; }
 
         /// <summary>
+        /// Skill information granted to the cash equipment
+        /// </summary>
+        [JsonProperty("skill_info")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterCashItemEquipmentSkillInfoDTO> SkillInfo { get; set; } = new();
+
+        /// <summary>
         /// Freestyle Coupon application status (0:not applied, 1:applied)
         /// </summary>
         [JsonProperty("freestyle_flag")]
@@ -298,6 +305,24 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         {
             get => this.FreestyleFlag == "1";
         }
+    }
+
+    /// <summary>
+    /// Skill information granted to the cash equipment
+    /// </summary>
+    public class CharacterCashItemEquipmentSkillInfoDTO
+    {
+        /// <summary>
+        /// Skill name
+        /// </summary>
+        [JsonProperty("skill_name")]
+        public string? SkillName { get; set; }
+
+        /// <summary>
+        /// Skill level
+        /// </summary>
+        [JsonProperty("skill_level")]
+        public long SkillLevel { get; set; }
     }
 
 }
