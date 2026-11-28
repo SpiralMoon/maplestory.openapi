@@ -11,10 +11,10 @@ class CharacterStatInfo(BaseModel, BaseCharacterStatInfo):
 
     Attributes:
         stat_name (str): 스탯 이름
-        stat_value (str): 스탯 값
+        stat_value (str or None): 스탯 값
     """
     stat_name: str
-    stat_value: str
+    stat_value: str | None
 
 
 class CharacterStat(BaseModel, BaseCharacterStat):

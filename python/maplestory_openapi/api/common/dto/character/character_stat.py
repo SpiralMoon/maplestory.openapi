@@ -3,7 +3,7 @@ from datetime import datetime
 
 class CharacterStatInfo:
     stat_name: str
-    stat_value: str
+    stat_value: str | None
 
 
 class CharacterStat:

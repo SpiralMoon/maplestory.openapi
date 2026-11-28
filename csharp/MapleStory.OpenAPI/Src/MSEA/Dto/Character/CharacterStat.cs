@@ -68,7 +68,7 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// Stat value
         /// </summary>
         [JsonProperty("stat_value")]
-        public override string StatValue { get; set; }
+        public override string? StatValue { get; set; }
     }
 
     /// <summary>

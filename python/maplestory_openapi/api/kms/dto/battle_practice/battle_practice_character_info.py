@@ -26,10 +26,10 @@ class BattlePracticeCharacterFinalStat(BaseModel):
 
     Attributes:
         stat_name (str): 스탯 명
-        stat_value (str): 스탯 값
+        stat_value (str or None): 스탯 값
     """
     stat_name: str
-    stat_value: str
+    stat_value: str | None
 
 
 class BattlePracticeCharacterBasicStat(BaseModel):

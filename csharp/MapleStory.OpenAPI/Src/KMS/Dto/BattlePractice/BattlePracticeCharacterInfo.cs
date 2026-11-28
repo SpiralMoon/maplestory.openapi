@@ -198,7 +198,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 스탯 값
         /// </summary>
         [JsonProperty("stat_value")]
-        public string StatValue { get; set; }
+        public string? StatValue { get; set; }
     }
 
     /// <summary>

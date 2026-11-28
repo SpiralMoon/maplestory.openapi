@@ -7,5 +7,5 @@ export type CharacterStatBody = {
 
 export type CharacterFinalStatBody = {
   stat_name: string;
-  stat_value: string;
+  stat_value: string | null;
 };

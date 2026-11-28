@@ -38,7 +38,7 @@ export type BattlePracticeCharacterBasicStatBody = {
 
 export type BattlePracticeCharacterFinalStatBody = {
   stat_name: string;
-  stat_value: string;
+  stat_value: string | null;
 };
 
 export type BattlePracticeCharacterSymbolStatBody = {

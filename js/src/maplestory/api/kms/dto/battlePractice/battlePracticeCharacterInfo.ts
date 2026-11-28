@@ -293,7 +293,7 @@ export class BattlePracticeCharacterFinalStatDto {
   /**
    * 스탯 값
    */
-  public statValue: string;
+  public statValue: string | null;
 
   constructor(obj: BattlePracticeCharacterFinalStatBody) {
     this.statName = obj.stat_name;

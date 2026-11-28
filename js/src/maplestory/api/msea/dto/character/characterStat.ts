@@ -62,7 +62,7 @@ export class CharacterFinalStatDto extends base.CharacterFinalStatDto {
   /**
    * Stat value
    */
-  public override statValue: string;
+  public override statValue: string | null;
 
   constructor(obj: CharacterFinalStatBody) {
     super();

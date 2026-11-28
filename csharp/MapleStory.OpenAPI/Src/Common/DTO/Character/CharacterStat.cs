@@ -16,6 +16,6 @@
     public abstract class CharacterFinalStatDTO
     {
         public abstract string StatName { get; set; }
-        public abstract string StatValue { get; set; }
+        public abstract string? StatValue { get; set; }
     }
 }

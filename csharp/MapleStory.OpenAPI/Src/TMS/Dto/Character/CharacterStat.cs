@@ -68,7 +68,7 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// 能力值數值
         /// </summary>
         [JsonProperty("stat_value")]
-        public override string StatValue { get; set; }
+        public override string? StatValue { get; set; }
     }
 
     /// <summary>

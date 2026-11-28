@@ -11,10 +11,10 @@ class CharacterStatInfo(BaseModel, BaseCharacterStatInfo):
 
     Attributes:
         stat_name (str): 能力值名稱
-        stat_value (str): 能力值數值
+        stat_value (str or None): 能力值數值
     """
     stat_name: str
-    stat_value: str
+    stat_value: str | None
 
 
 class CharacterStatMentorshipStat(BaseModel):

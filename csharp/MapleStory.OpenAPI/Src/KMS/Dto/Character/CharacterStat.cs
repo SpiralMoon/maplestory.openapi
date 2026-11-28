@@ -61,6 +61,6 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 스탯 값
         /// </summary>
         [JsonProperty("stat_value")]
-        public override string StatValue { get; set; }
+        public override string? StatValue { get; set; }
     }
 }

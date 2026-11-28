@@ -7,5 +7,5 @@ export abstract class CharacterStatDto {
 
 export abstract class CharacterFinalStatDto {
   public abstract statName: string;
-  public abstract statValue: string;
+  public abstract statValue: string | null;
 }
