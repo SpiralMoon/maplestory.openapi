@@ -6,6 +6,7 @@ import {
   BattlePracticeCharacterCashItemEquipmentBody,
   BattlePracticeCharacterCashItemObjectBody,
   BattlePracticeCharacterCashItemOptionBody,
+  BattlePracticeCharacterCashItemWorldShareMasterLabelBody,
   BattlePracticeCharacterInfoBody,
   BattlePracticeCharacterFinalStatBody,
   BattlePracticeGuildObjectBody,
@@ -2028,6 +2029,16 @@ export class BattlePracticeCharacterCashItemObjectDto {
    */
   public additionalCashItemEquipmentBase: BattlePracticeCharacterCashItemEquipmentDto[];
 
+  /**
+   * 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+   */
+  public worldShareMasterLabelActivateFlag: string | null;
+
+  /**
+   * 월드 공유 마스터라벨 장착 장비
+   */
+  public worldShareMasterLabelBase: BattlePracticeCharacterCashItemWorldShareMasterLabelDto[];
+
   constructor(obj: BattlePracticeCharacterCashItemObjectBody) {
     this.cashItemEquipmentBase = obj.cash_item_equipment_base.map(
       (i) => new BattlePracticeCharacterCashItemEquipmentDto(i),
@@ -2036,6 +2047,11 @@ export class BattlePracticeCharacterCashItemObjectDto {
       obj.additional_cash_item_equipment_base.map(
         (i) => new BattlePracticeCharacterCashItemEquipmentDto(i),
       );
+    this.worldShareMasterLabelActivateFlag =
+      obj.world_share_master_label_activate_flag;
+    this.worldShareMasterLabelBase = (
+      obj.world_share_master_label_base ?? []
+    ).map((i) => new BattlePracticeCharacterCashItemWorldShareMasterLabelDto(i));
   }
 }
 
@@ -2096,6 +2112,72 @@ export class BattlePracticeCharacterCashItemEquipmentDto {
     this.dateOptionExpire = obj.date_option_expire
       ? new Date(obj.date_option_expire)
       : null;
+  }
+}
+
+/**
+ * 연무장 입장 시 월드 공유 마스터라벨 장착 장비
+ */
+export class BattlePracticeCharacterCashItemWorldShareMasterLabelDto {
+  /**
+   * 캐시 장비 부위 명
+   */
+  public cashItemEquipmentPart: string;
+
+  /**
+   * 캐시 장비 슬롯 위치
+   */
+  public cashItemEquipmentSlot: string;
+
+  /**
+   * 캐시 장비 명
+   */
+  public cashItemName: string;
+
+  /**
+   * 캐시 장비 아이콘
+   */
+  public cashItemIcon: string;
+
+  /**
+   * 캐시 장비 설명
+   */
+  public cashItemDescription: string | null;
+
+  /**
+   * 캐시 장비 옵션
+   */
+  public cashItemOption: BattlePracticeCharacterCashItemOptionDto[];
+
+  /**
+   * 캐시 장비 유효 기간 (KST)
+   */
+  public dateExpire: Date | null;
+
+  /**
+   * 캐시 장비 옵션 유효 기간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
+   */
+  public dateOptionExpire: Date | null;
+
+  /**
+   * 캐시 장비 라벨 정보
+   */
+  public cashItemLabel: string | null;
+
+  constructor(obj: BattlePracticeCharacterCashItemWorldShareMasterLabelBody) {
+    this.cashItemEquipmentPart = obj.cash_item_equipment_part;
+    this.cashItemEquipmentSlot = obj.cash_item_equipment_slot;
+    this.cashItemName = obj.cash_item_name;
+    this.cashItemIcon = obj.cash_item_icon;
+    this.cashItemDescription = obj.cash_item_description;
+    this.cashItemOption = obj.cash_item_option.map(
+      (o) => new BattlePracticeCharacterCashItemOptionDto(o),
+    );
+    this.dateExpire = obj.date_expire ? new Date(obj.date_expire) : null;
+    this.dateOptionExpire = obj.date_option_expire
+      ? new Date(obj.date_option_expire)
+      : null;
+    this.cashItemLabel = obj.cash_item_label;
   }
 }
 

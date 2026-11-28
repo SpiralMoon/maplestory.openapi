@@ -1891,6 +1891,19 @@ namespace MapleStory.OpenAPI.KMS.DTO
         [JsonProperty("additional_cash_item_equipment_base")]
         [JsonConverter(typeof(NullAsEmptyConverter))]
         public List<BattlePracticeCharacterCashItemEquipmentDTO> AdditionalCashItemEquipmentBase { get; set; } = new();
+
+        /// <summary>
+        /// 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+        /// </summary>
+        [JsonProperty("world_share_master_label_activate_flag")]
+        public string? WorldShareMasterLabelActivateFlag { get; set; }
+
+        /// <summary>
+        /// 월드 공유 마스터라벨 장착 장비
+        /// </summary>
+        [JsonProperty("world_share_master_label_base")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<BattlePracticeCharacterCashItemWorldShareMasterLabelDTO> WorldShareMasterLabelBase { get; set; } = new();
     }
 
     /// <summary>
@@ -1970,6 +1983,91 @@ namespace MapleStory.OpenAPI.KMS.DTO
         }
 
         private DateTimeOffset? _dateOptionExpire;
+    }
+
+    /// <summary>
+    /// 연무장 입장 시 월드 공유 마스터라벨 장착 장비
+    /// </summary>
+    public class BattlePracticeCharacterCashItemWorldShareMasterLabelDTO
+    {
+        /// <summary>
+        /// 캐시 장비 부위 명
+        /// </summary>
+        [JsonProperty("cash_item_equipment_part")]
+        public string CashItemEquipmentPart { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 슬롯 위치
+        /// </summary>
+        [JsonProperty("cash_item_equipment_slot")]
+        public string CashItemEquipmentSlot { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 명
+        /// </summary>
+        [JsonProperty("cash_item_name")]
+        public string CashItemName { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 아이콘
+        /// </summary>
+        [JsonProperty("cash_item_icon")]
+        public string CashItemIcon { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 설명
+        /// </summary>
+        [JsonProperty("cash_item_description")]
+        public string? CashItemDescription { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 옵션
+        /// </summary>
+        [JsonProperty("cash_item_option")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<BattlePracticeCharacterCashItemOptionDTO> CashItemOption { get; set; } = new();
+
+        /// <summary>
+        /// 캐시 장비 유효 기간 (KST)
+        /// </summary>
+        [JsonProperty("date_expire")]
+        public DateTimeOffset? DateExpire
+        {
+            get
+            {
+                return _dateExpire?.ToOffset(TimeSpan.FromHours(9));
+            }
+            set
+            {
+                _dateExpire = value;
+            }
+        }
+
+        private DateTimeOffset? _dateExpire;
+
+        /// <summary>
+        /// 캐시 장비 옵션 유효 기간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
+        /// </summary>
+        [JsonProperty("date_option_expire")]
+        public DateTimeOffset? DateOptionExpire
+        {
+            get
+            {
+                return _dateOptionExpire?.ToOffset(TimeSpan.FromHours(9));
+            }
+            set
+            {
+                _dateOptionExpire = value;
+            }
+        }
+
+        private DateTimeOffset? _dateOptionExpire;
+
+        /// <summary>
+        /// 캐시 장비 라벨 정보
+        /// </summary>
+        [JsonProperty("cash_item_label")]
+        public string? CashItemLabel { get; set; }
     }
 
     /// <summary>

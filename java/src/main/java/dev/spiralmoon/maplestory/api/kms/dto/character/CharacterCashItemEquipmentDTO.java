@@ -47,6 +47,12 @@ public class CharacterCashItemEquipmentDTO implements dev.spiralmoon.maplestory.
     private String characterLookMode;
 
     /**
+     * 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+     */
+    @JsonProperty("world_share_master_label_activate_flag")
+    private String worldShareMasterLabelActivateFlag;
+
+    /**
      * 적용 중인 캐시 장비 프리셋 번호
      */
     @JsonProperty("preset_no")
@@ -107,6 +113,13 @@ public class CharacterCashItemEquipmentDTO implements dev.spiralmoon.maplestory.
     @JsonProperty("additional_cash_item_equipment_preset_3")
     @JsonSetter(nulls = Nulls.AS_EMPTY)
     private List<CharacterCashItemEquipmentPresetDTO> additionalCashItemEquipmentPreset3;
+
+    /**
+     * 월드 공유 마스터라벨 장착 장비
+     */
+    @JsonProperty("world_share_master_label_base")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<CharacterCashItemEquipmentWorldShareMasterLabelDTO> worldShareMasterLabelBase;
 
     /**
      * 조회 기준일 (KST, 일 단위 데이터로 시, 분은 일괄 0으로 표기)

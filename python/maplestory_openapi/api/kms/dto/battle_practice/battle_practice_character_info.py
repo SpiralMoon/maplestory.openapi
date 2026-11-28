@@ -776,6 +776,32 @@ class BattlePracticeCharacterCashItemEquipment(BaseModel):
     date_option_expire: datetime | None
 
 
+class BattlePracticeCharacterCashItemWorldShareMasterLabel(BaseModel):
+    """
+    연무장 입장 시 월드 공유 마스터라벨 장착 장비
+
+    Attributes:
+        cash_item_equipment_part (str): 캐시 장비 부위 명
+        cash_item_equipment_slot (str): 캐시 장비 슬롯 위치
+        cash_item_name (str): 캐시 장비 명
+        cash_item_icon (str): 캐시 장비 아이콘
+        cash_item_description (str or None): 캐시 장비 설명
+        cash_item_option (list[BattlePracticeCharacterCashItemOption]): 캐시 장비 옵션
+        date_expire (datetime or None): 캐시 장비 유효 기간 (KST)
+        date_option_expire (datetime or None): 캐시 장비 옵션 유효 기간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
+        cash_item_label (str or None): 캐시 장비 라벨 정보
+    """
+    cash_item_equipment_part: str
+    cash_item_equipment_slot: str
+    cash_item_name: str
+    cash_item_icon: str
+    cash_item_description: str | None
+    cash_item_option: list[BattlePracticeCharacterCashItemOption]
+    date_expire: datetime | None
+    date_option_expire: datetime | None
+    cash_item_label: str | None
+
+
 class BattlePracticeCharacterCashItemObject(BaseModel):
     """
     연무장 입장 시 캐릭터 캐시 장비 정보
@@ -783,9 +809,18 @@ class BattlePracticeCharacterCashItemObject(BaseModel):
     Attributes:
         cash_item_equipment_base (list[BattlePracticeCharacterCashItemEquipment]): 장착 중인 캐시 장비
         additional_cash_item_equipment_base (list[BattlePracticeCharacterCashItemEquipment]): 제로인 경우 베타, 엔젤릭버스터인 경우 드레스 업 모드에서 장착 중인 캐시 장비
+        world_share_master_label_activate_flag (str or None): 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+        world_share_master_label_base (list[BattlePracticeCharacterCashItemWorldShareMasterLabel]): 월드 공유 마스터라벨 장착 장비
     """
     cash_item_equipment_base: list[BattlePracticeCharacterCashItemEquipment]
     additional_cash_item_equipment_base: list[BattlePracticeCharacterCashItemEquipment]
+    world_share_master_label_activate_flag: str | None = None
+    world_share_master_label_base: list[BattlePracticeCharacterCashItemWorldShareMasterLabel] = []
+
+    @field_validator('world_share_master_label_base', mode='before')
+    @classmethod
+    def null_as_empty(cls, v):
+        return v if v is not None else []
 
 
 class BattlePracticeCharacterPetEquipmentItemOption(BaseModel):

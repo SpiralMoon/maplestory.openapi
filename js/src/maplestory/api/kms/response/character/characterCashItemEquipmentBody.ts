@@ -3,6 +3,7 @@ export type CharacterCashItemEquipmentBody = {
   character_gender: string | null;
   character_class: string | null;
   character_look_mode: string | null;
+  world_share_master_label_activate_flag: string | null;
   preset_no: number | null;
   cash_item_equipment_base: CharacterCashItemEquipmentPresetBody[];
   cash_item_equipment_preset_1: CharacterCashItemEquipmentPresetBody[];
@@ -12,6 +13,7 @@ export type CharacterCashItemEquipmentBody = {
   additional_cash_item_equipment_preset_1: CharacterCashItemEquipmentPresetBody[];
   additional_cash_item_equipment_preset_2: CharacterCashItemEquipmentPresetBody[];
   additional_cash_item_equipment_preset_3: CharacterCashItemEquipmentPresetBody[];
+  world_share_master_label_base: CharacterCashItemEquipmentWorldShareMasterLabelBody[];
 };
 
 export type CharacterCashItemEquipmentPresetBody = {
@@ -33,6 +35,25 @@ export type CharacterCashItemEquipmentPresetBody = {
   freestyle_flag: string | null;
   emotion_name: string | null;
   custom_origin: CharacterCashItemEquipmentCustomOriginBody[];
+};
+
+export type CharacterCashItemEquipmentWorldShareMasterLabelBody = {
+  cash_item_equipment_part: string;
+  cash_item_equipment_slot: string;
+  cash_item_name: string;
+  cash_item_icon: string;
+  cash_item_description: string | null;
+  cash_item_option: CharacterCashItemEquipmentOptionBody[];
+  date_expire: string | null;
+  date_option_expire: string | null;
+  cash_item_label: string | null;
+  coloring_prism_flag: string | null;
+  cash_item_coloring_prism: CharacterCashItemEquipmentColoringPrismBody | null;
+  effect_prism_flag: string | null;
+  cash_item_effect_prism: CharacterCashItemEquipmentEffectPrismBody | null;
+  item_gender: string | null;
+  skills: string[];
+  freestyle_flag: string | null;
 };
 
 export type CharacterCashItemEquipmentOptionBody = {

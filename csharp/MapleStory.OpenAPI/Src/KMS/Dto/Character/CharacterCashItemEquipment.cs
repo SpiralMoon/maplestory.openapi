@@ -45,6 +45,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public override string? CharacterLookMode { get; set; }
 
         /// <summary>
+        /// 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+        /// </summary>
+        [JsonProperty("world_share_master_label_activate_flag")]
+        public string? WorldShareMasterLabelActivateFlag { get; set; }
+
+        /// <summary>
         /// 적용 중인 캐시 장비 프리셋 번호
         /// </summary>
         [JsonProperty("preset_no")]
@@ -105,6 +111,13 @@ namespace MapleStory.OpenAPI.KMS.DTO
         [JsonProperty("additional_cash_item_equipment_preset_3")]
         [JsonConverter(typeof(NullAsEmptyConverter))]
         public override List<CharacterCashItemEquipmentPresetDTO> AdditionalCashItemEquipmentPreset3 { get; set; } = new();
+
+        /// <summary>
+        /// 월드 공유 마스터라벨 장착 장비
+        /// </summary>
+        [JsonProperty("world_share_master_label_base")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterCashItemEquipmentWorldShareMasterLabelDTO> WorldShareMasterLabelBase { get; set; } = new();
     }
 
     /// <summary>
@@ -370,6 +383,176 @@ namespace MapleStory.OpenAPI.KMS.DTO
         [JsonProperty("custom_origin")]
         [JsonConverter(typeof(NullAsEmptyConverter))]
         public List<CharacterCashItemEquipmentCustomOriginDTO> CustomOrigin { get; set; } = new();
+
+        /// <summary>
+        /// 프리스타일 쿠폰 적용 여부
+        /// </summary>
+        public bool IsFreestyleFlag
+        {
+            get => this.FreestyleFlag == "1";
+        }
+    }
+
+    /// <summary>
+    /// 월드 공유 마스터라벨 장착 장비
+    /// </summary>
+    public class CharacterCashItemEquipmentWorldShareMasterLabelDTO
+    {
+        /// <summary>
+        /// 캐시 장비 부위 명
+        /// </summary>
+        [JsonProperty("cash_item_equipment_part")]
+        public string CashItemEquipmentPart { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 슬롯 위치
+        /// </summary>
+        [JsonProperty("cash_item_equipment_slot")]
+        public string CashItemEquipmentSlot { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 명
+        /// </summary>
+        [JsonProperty("cash_item_name")]
+        public string CashItemName { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 아이콘
+        /// </summary>
+        [JsonProperty("cash_item_icon")]
+        public string CashItemIcon { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 설명
+        /// </summary>
+        [JsonProperty("cash_item_description")]
+        public string? CashItemDescription { get; set; }
+
+        /// <summary>
+        /// 캐시 장비의 옵션
+        /// </summary>
+        [JsonProperty("cash_item_option")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterCashItemEquipmentOptionDTO> CashItemOption { get; set; } = new();
+
+        /// <summary>
+        /// 캐시 장비 유효 기간 (KST)
+        /// </summary>
+        public DateTimeOffset? DateExpire
+        {
+            get
+            {
+                if (_dateExpire != null && _dateExpire != "expired")
+                {
+                    return DateTimeOffset.Parse(_dateExpire).ToOffset(TimeSpan.FromHours(9));
+                }
+
+                return null;
+            }
+        }
+
+        [JsonProperty("date_expire")]
+        private string? _dateExpire { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 유효 기간 만료 여부
+        /// </summary>
+        public bool? IsExpired
+        {
+            get
+            {
+                if (_dateExpire == null)
+                {
+                    return null;
+                }
+
+                return _dateExpire == "expired";
+            }
+        }
+
+        /// <summary>
+        /// 캐시 장비 옵션 유효 기간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
+        /// </summary>
+        public DateTimeOffset? DateOptionExpire
+        {
+            get
+            {
+                if (_dateOptionExpire != null && _dateOptionExpire != "expired")
+                {
+                    return DateTimeOffset.Parse(_dateOptionExpire).ToOffset(TimeSpan.FromHours(9));
+                }
+
+                return null;
+            }
+        }
+
+        [JsonProperty("date_option_expire")]
+        private string? _dateOptionExpire { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 옵션 유효 기간 만료 여부
+        /// </summary>
+        public bool? IsOptionExpired
+        {
+            get
+            {
+                if (_dateOptionExpire == null)
+                {
+                    return null;
+                }
+
+                return _dateOptionExpire == "expired";
+            }
+        }
+
+        /// <summary>
+        /// 캐시 장비 라벨 정보
+        /// </summary>
+        [JsonProperty("cash_item_label")]
+        public string? CashItemLabel { get; set; }
+
+        /// <summary>
+        /// 컬러링 프리즘 적용 여부 (0:미적용, 1:적용)
+        /// </summary>
+        [JsonProperty("coloring_prism_flag")]
+        public string? ColoringPrismFlag { get; set; }
+
+        /// <summary>
+        /// 캐시 장비 컬러링 프리즘 정보
+        /// </summary>
+        [JsonProperty("cash_item_coloring_prism")]
+        public CharacterCashItemEquipmentColoringPrismDTO? CashItemColoringPrism { get; set; }
+
+        /// <summary>
+        /// 이펙트 프리즘 적용 여부 (0:미적용, 1:적용)
+        /// </summary>
+        [JsonProperty("effect_prism_flag")]
+        public string? EffectPrismFlag { get; set; }
+
+        /// <summary>
+        /// 캐시 장비(무기) 이펙트 프리즘 정보
+        /// </summary>
+        [JsonProperty("cash_item_effect_prism")]
+        public CharacterCashItemEquipmentEffectPrismDTO? CashItemEffectPrism { get; set; }
+
+        /// <summary>
+        /// 아이템 장착 가능 성별
+        /// </summary>
+        [JsonProperty("item_gender")]
+        public string? ItemGender { get; set; }
+
+        /// <summary>
+        /// 스킬명
+        /// </summary>
+        [JsonProperty("skills")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<string> Skills { get; set; } = new();
+
+        /// <summary>
+        /// 프리스타일 쿠폰 적용 여부 (0:미적용, 1:적용)
+        /// </summary>
+        [JsonProperty("freestyle_flag")]
+        public string? FreestyleFlag { get; set; }
 
         /// <summary>
         /// 프리스타일 쿠폰 적용 여부

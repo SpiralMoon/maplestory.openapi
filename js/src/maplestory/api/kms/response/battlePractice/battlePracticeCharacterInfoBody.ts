@@ -361,6 +361,8 @@ export type BattlePracticeCharacterSetEffectInfoBody = {
 export type BattlePracticeCharacterCashItemObjectBody = {
   cash_item_equipment_base: BattlePracticeCharacterCashItemEquipmentBody[];
   additional_cash_item_equipment_base: BattlePracticeCharacterCashItemEquipmentBody[];
+  world_share_master_label_activate_flag: string | null;
+  world_share_master_label_base: BattlePracticeCharacterCashItemWorldShareMasterLabelBody[];
 };
 
 export type BattlePracticeCharacterCashItemEquipmentBody = {
@@ -372,6 +374,18 @@ export type BattlePracticeCharacterCashItemEquipmentBody = {
   cash_item_option: BattlePracticeCharacterCashItemOptionBody[];
   date_expire: string | null;
   date_option_expire: string | null;
+};
+
+export type BattlePracticeCharacterCashItemWorldShareMasterLabelBody = {
+  cash_item_equipment_part: string;
+  cash_item_equipment_slot: string;
+  cash_item_name: string;
+  cash_item_icon: string;
+  cash_item_description: string | null;
+  cash_item_option: BattlePracticeCharacterCashItemOptionBody[];
+  date_expire: string | null;
+  date_option_expire: string | null;
+  cash_item_label: string | null;
 };
 
 export type BattlePracticeCharacterCashItemOptionBody = {

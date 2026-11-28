@@ -6,6 +6,7 @@ import {
   CharacterCashItemEquipmentEffectPrismBody,
   CharacterCashItemEquipmentOptionBody,
   CharacterCashItemEquipmentPresetBody,
+  CharacterCashItemEquipmentWorldShareMasterLabelBody,
 } from '../../response/character/characterCashItemEquipmentBody';
 
 /**
@@ -31,6 +32,11 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
    * 캐릭터 외형 모드(0:일반 모드, 1:제로인 경우 베타, 엔젤릭버스터인 경우 드레스 업 모드)
    */
   public override characterLookMode: string | null;
+
+  /**
+   * 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+   */
+  public worldShareMasterLabelActivateFlag: string | null;
 
   /**
    * 적용 중인 캐시 장비 프리셋 번호
@@ -77,6 +83,11 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
    */
   public override additionalCashItemEquipmentPreset3: CharacterCashItemEquipmentPresetDto[];
 
+  /**
+   * 월드 공유 마스터라벨 장착 장비
+   */
+  public worldShareMasterLabelBase: CharacterCashItemEquipmentWorldShareMasterLabelDto[];
+
   constructor(obj: CharacterCashItemEquipmentBody) {
     super();
 
@@ -85,6 +96,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
       character_gender,
       character_class,
       character_look_mode,
+      world_share_master_label_activate_flag,
       preset_no,
       cash_item_equipment_base,
       cash_item_equipment_preset_1,
@@ -94,12 +106,15 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
       additional_cash_item_equipment_preset_1,
       additional_cash_item_equipment_preset_2,
       additional_cash_item_equipment_preset_3,
+      world_share_master_label_base,
     } = obj;
 
     this.date = date ? new Date(date) : null;
     this.characterGender = character_gender!;
     this.characterClass = character_class!;
     this.characterLookMode = character_look_mode;
+    this.worldShareMasterLabelActivateFlag =
+      world_share_master_label_activate_flag;
     this.presetNo = preset_no!;
     this.cashItemEquipmentBase = cash_item_equipment_base.map(
       (preset) => new CharacterCashItemEquipmentPresetDto(preset),
@@ -129,6 +144,9 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
       additional_cash_item_equipment_preset_3.map(
         (preset) => new CharacterCashItemEquipmentPresetDto(preset),
       );
+    this.worldShareMasterLabelBase = (world_share_master_label_base ?? []).map(
+      (item) => new CharacterCashItemEquipmentWorldShareMasterLabelDto(item),
+    );
   }
 }
 
@@ -390,6 +408,164 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
     this.customOrigin = (custom_origin ?? []).map(
       (origin) => new CharacterCashItemEquipmentCustomOriginDto(origin),
     );
+
+    if (date_expire === 'expired') {
+      this.isExpired = true;
+    } else if (typeof date_expire === 'string') {
+      this.dateExpire = date_expire ? new Date(date_expire) : null;
+    }
+
+    if (date_option_expire === 'expired') {
+      this.isOptionExpired = true;
+    } else if (typeof date_option_expire === 'string') {
+      this.dateOptionExpire = date_option_expire
+        ? new Date(date_option_expire)
+        : null;
+    }
+  }
+
+  /**
+   * 프리스타일 쿠폰 적용 여부
+   */
+  public get isFreestyleFlag() {
+    return this.freestyleFlag === '1';
+  }
+}
+
+/**
+ * 월드 공유 마스터라벨 장착 장비
+ */
+export class CharacterCashItemEquipmentWorldShareMasterLabelDto {
+  /**
+   * 캐시 장비 부위 명
+   */
+  public cashItemEquipmentPart: string;
+
+  /**
+   * 캐시 장비 슬롯 위치
+   */
+  public cashItemEquipmentSlot: string;
+
+  /**
+   * 캐시 장비 명
+   */
+  public cashItemName: string;
+
+  /**
+   * 캐시 장비 아이콘
+   */
+  public cashItemIcon: string;
+
+  /**
+   * 캐시 장비 설명
+   */
+  public cashItemDescription: string | null;
+
+  /**
+   * 캐시 장비의 옵션
+   */
+  public cashItemOption: CharacterCashItemEquipmentOptionDto[];
+
+  /**
+   * 캐시 장비 유효 기간 (KST)
+   */
+  public dateExpire: Date | null = null;
+
+  /**
+   * 캐시 장비 유효 기간 만료 여부
+   */
+  public isExpired: boolean | null = null;
+
+  /**
+   * 캐시 장비 옵션 유효 기간 (KST, 시간 단위 데이터로 분은 일괄 0으로 표기)
+   */
+  public dateOptionExpire: Date | null = null;
+
+  /**
+   * 캐시 장비 옵션 유효 기간 만료 여부
+   */
+  public isOptionExpired: boolean | null = null;
+
+  /**
+   * 캐시 장비 라벨 정보
+   */
+  public cashItemLabel: string | null;
+
+  /**
+   * 컬러링 프리즘 적용 여부 (0:미적용, 1:적용)
+   */
+  public coloringPrismFlag: string | null;
+
+  /**
+   * 캐시 장비 컬러링 프리즘 정보
+   */
+  public cashItemColoringPrism: CharacterCashItemEquipmentColoringPrismDto | null;
+
+  /**
+   * 이펙트 프리즘 적용 여부 (0:미적용, 1:적용)
+   */
+  public effectPrismFlag: string | null;
+
+  /**
+   * 캐시 장비(무기) 이펙트 프리즘 정보
+   */
+  public cashItemEffectPrism: CharacterCashItemEquipmentEffectPrismDto | null;
+
+  /**
+   * 아이템 장착 가능 성별
+   */
+  public itemGender: string | null;
+
+  /**
+   * 스킬명
+   */
+  public skills: string[];
+
+  /**
+   * 프리스타일 쿠폰 적용 여부 (0:미적용, 1:적용)
+   */
+  public freestyleFlag: string | null;
+
+  constructor(obj: CharacterCashItemEquipmentWorldShareMasterLabelBody) {
+    const {
+      cash_item_equipment_part,
+      cash_item_equipment_slot,
+      cash_item_name,
+      cash_item_icon,
+      cash_item_description,
+      cash_item_option,
+      date_expire,
+      date_option_expire,
+      cash_item_label,
+      coloring_prism_flag,
+      cash_item_coloring_prism,
+      effect_prism_flag,
+      cash_item_effect_prism,
+      item_gender,
+      skills,
+      freestyle_flag,
+    } = obj;
+
+    this.cashItemEquipmentPart = cash_item_equipment_part;
+    this.cashItemEquipmentSlot = cash_item_equipment_slot;
+    this.cashItemName = cash_item_name;
+    this.cashItemIcon = cash_item_icon;
+    this.cashItemDescription = cash_item_description;
+    this.cashItemOption = (cash_item_option ?? []).map(
+      (option) => new CharacterCashItemEquipmentOptionDto(option),
+    );
+    this.cashItemLabel = cash_item_label;
+    this.coloringPrismFlag = coloring_prism_flag;
+    this.cashItemColoringPrism = cash_item_coloring_prism
+      ? new CharacterCashItemEquipmentColoringPrismDto(cash_item_coloring_prism)
+      : null;
+    this.effectPrismFlag = effect_prism_flag;
+    this.cashItemEffectPrism = cash_item_effect_prism
+      ? new CharacterCashItemEquipmentEffectPrismDto(cash_item_effect_prism)
+      : null;
+    this.itemGender = item_gender;
+    this.skills = skills ?? [];
+    this.freestyleFlag = freestyle_flag;
 
     if (date_expire === 'expired') {
       this.isExpired = true;

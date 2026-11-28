@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  * 연무장 입장 시 캐릭터 캐시 장비 정보
@@ -32,4 +33,17 @@ public class BattlePracticeCharacterCashItemObjectDTO {
     @JsonProperty("additional_cash_item_equipment_base")
     @JsonSetter(nulls = Nulls.AS_EMPTY)
     private List<BattlePracticeCharacterCashItemEquipmentDTO> additionalCashItemEquipmentBase;
+
+    /**
+     * 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
+     */
+    @JsonProperty("world_share_master_label_activate_flag")
+    private String worldShareMasterLabelActivateFlag;
+
+    /**
+     * 월드 공유 마스터라벨 장착 장비
+     */
+    @JsonProperty("world_share_master_label_base")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<BattlePracticeCharacterCashItemWorldShareMasterLabelDTO> worldShareMasterLabelBase = new ArrayList<>();
 }
