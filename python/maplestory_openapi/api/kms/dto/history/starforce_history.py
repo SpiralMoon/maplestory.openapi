@@ -36,7 +36,7 @@ class StarforceHistoryInfo(BaseModel):
         destroy_defence (str): 파괴 방지 여부
         chance_time (str): 찬스 타임 여부
         event_field_flag (str): 파괴 방지 필드 이벤트 여부
-        upgrade_item (str): 사용 주문서 명
+        upgrade_item (str): 사용 주문서 및 특수 재화 명
         protect_shield (str): 프로텍트 실드 사용 여부
         bonus_stat_upgrade (str): 보너스 스탯 부여 아이템 사용 여부
         character_name (str): 캐릭터 명

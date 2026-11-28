@@ -76,7 +76,7 @@ public class StarforceHistoryDTO {
     private String eventFieldFlag;
 
     /**
-     * 사용 주문서 명
+     * 사용 주문서 및 특수 재화 명
      */
     @JsonProperty("upgrade_item")
     private String upgradeItem;

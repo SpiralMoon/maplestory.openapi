@@ -62,7 +62,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public string EventFieldFlag { get; set; }
 
         /// <summary>
-        /// 사용 주문서 명
+        /// 사용 주문서 및 특수 재화 명
         /// </summary>
         [JsonProperty("upgrade_item")]
         public string UpgradeItem { get; set; }

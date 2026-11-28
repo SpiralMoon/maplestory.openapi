@@ -54,7 +54,7 @@ export class StarforceHistoryDto {
   eventFieldFlag: string;
 
   /**
-   * 사용 주문서 명
+   * 사용 주문서 및 특수 재화 명
    */
   upgradeItem: string;
 
