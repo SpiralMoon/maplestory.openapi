@@ -23,7 +23,7 @@ import java.util.List;
 public class CubeHistoryDTO {
 
     /**
-     * 큐브 히스토리 식별자
+     * 큐브 및 특수 재화 히스토리 식별자
      */
     @JsonProperty("id")
     private String id;
@@ -41,7 +41,7 @@ public class CubeHistoryDTO {
     private String dateCreate;
 
     /**
-     * 사용 큐브
+     * 사용 큐브 및 특수 재화
      */
     @JsonProperty("cube_type")
     private String cubeType;
@@ -71,7 +71,7 @@ public class CubeHistoryDTO {
     private int itemLevel;
 
     /**
-     * 큐브 사용한 장비
+     * 큐브 및 특수 재화 사용한 장비
      */
     @JsonProperty("target_item")
     private String targetItem;

@@ -9,7 +9,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
     public class CubeHistoryDTO
     {
         /// <summary>
-        /// 큐브 히스토리 식별자
+        /// 큐브 및 특수 재화 히스토리 식별자
         /// </summary>
         [JsonProperty("id")]
         public string Id { get; set; }
@@ -39,7 +39,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         private DateTimeOffset _dateCreate;
 
         /// <summary>
-        /// 사용 큐브
+        /// 사용 큐브 및 특수 재화
         /// </summary>
         [JsonProperty("cube_type")]
         public string CubeType { get; set; }
@@ -69,7 +69,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public int ItemLevel { get; set; }
 
         /// <summary>
-        /// 큐브 사용한 장비
+        /// 큐브 및 특수 재화 사용한 장비
         /// </summary>
         [JsonProperty("target_item")]
         public string TargetItem { get; set; }
@@ -209,7 +209,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public int Count;
 
         /// <summary>
-        /// 큐브 히스토리
+        /// 큐브 및 특수 재화 히스토리
         /// </summary>
         [JsonProperty("cube_history")]
         [JsonConverter(typeof(NullAsEmptyConverter))]

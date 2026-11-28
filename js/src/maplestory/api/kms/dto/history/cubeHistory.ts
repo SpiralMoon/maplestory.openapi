@@ -11,7 +11,7 @@ import {
  */
 export class CubeHistoryDto {
   /**
-   * 큐브 히스토리 식별자
+   * 큐브 및 특수 재화 히스토리 식별자
    */
   id: string;
 
@@ -26,7 +26,7 @@ export class CubeHistoryDto {
   dateCreate: Date;
 
   /**
-   * 사용 큐브
+   * 사용 큐브 및 특수 재화
    */
   cubeType: string;
 
@@ -51,7 +51,7 @@ export class CubeHistoryDto {
   itemLevel: number;
 
   /**
-   * 큐브 사용한 장비
+   * 큐브 및 특수 재화 사용한 장비
    */
   targetItem: string;
 
@@ -197,7 +197,7 @@ export class CubeHistoryResponseDto {
   count: number;
 
   /**
-   * 큐브 히스토리
+   * 큐브 및 특수 재화 히스토리
    */
   cubeHistory: CubeHistoryDto[];
 

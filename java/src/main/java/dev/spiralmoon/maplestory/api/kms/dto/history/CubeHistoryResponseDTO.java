@@ -26,7 +26,7 @@ public class CubeHistoryResponseDTO {
     private int count;
 
     /**
-     * 큐브 히스토리
+     * 큐브 및 특수 재화 히스토리
      */
     @JsonProperty("cube_history")
     @JsonSetter(nulls = Nulls.AS_EMPTY)

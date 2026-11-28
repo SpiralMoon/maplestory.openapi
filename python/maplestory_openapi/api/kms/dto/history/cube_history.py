@@ -19,15 +19,15 @@ class CubeHistoryInfo(BaseModel):
     큐브 사용 결과 정보
 
     Attributes:
-        id (str): 큐브 히스토리 식별자
+        id (str): 큐브 및 특수 재화 히스토리 식별자
         character_name (str): 캐릭터명
         date_create (datetime): 사용 일시 (KST)
-        cube_type (str): 사용 큐브
+        cube_type (str): 사용 큐브 및 특수 재화
         item_upgrade_result (str): 사용 결과
         miracle_time_flag (str): 미라클 타임 적용 여부
         item_equipment_part (str): 장비 분류
         item_level (int): 장비 레벨
-        target_item (str): 큐브 사용한 장비
+        target_item (str): 큐브 및 특수 재화 사용한 장비
         potential_option_grade (str): 잠재능력 등급
         additional_potential_option_grade (str): 에디셔널 잠재능력 등급
         upgrade_guarantee (bool): 천장에 도달하여 확정 등급 상승한 여부
@@ -76,7 +76,7 @@ class CubeHistory(BaseModel):
     Attributes:
         count (int): 결과 건 수
         next_cursor (str or None): 페이징 처리를 위한 cursor
-        cube_history (list[CubeHistoryInfo]): 큐브 히스토리
+        cube_history (list[CubeHistoryInfo]): 큐브 및 특수 재화 히스토리
     """
     count: int
     next_cursor: str | None
