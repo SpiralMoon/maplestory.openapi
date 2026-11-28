@@ -2590,12 +2590,12 @@ export class BattlePracticeCharacterPetEquipmentDto {
   /**
    * 아이템 명
    */
-  public itemName: string;
+  public itemName: string | null;
 
   /**
    * 아이템 아이콘
    */
-  public itemIcon: string;
+  public itemIcon: string | null;
 
   /**
    * 아이템 설명

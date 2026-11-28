@@ -460,8 +460,8 @@ export type BattlePracticeCharacterPetiteLunaPetSkillBody = {
 };
 
 export type BattlePracticeCharacterPetEquipmentBody = {
-  item_name: string;
-  item_icon: string;
+  item_name: string | null;
+  item_icon: string | null;
   item_description: string | null;
   item_option: BattlePracticeCharacterPetEquipmentOptionBody[];
   scroll_upgrade: number;
