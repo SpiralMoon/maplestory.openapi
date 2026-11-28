@@ -22,7 +22,7 @@ class CharacterCashitemEquipmentColoringPrism(BaseModel, BaseCharacterCashitemEq
     hue: int
     saturation: int
     value: int
-    black_inclusive_flag: str | None
+    black_inclusive_flag: str | None = None
 
 
 class CharacterCashitemEquipmentEffectPrism(BaseModel):
@@ -40,7 +40,7 @@ class CharacterCashitemEquipmentEffectPrism(BaseModel):
     hue: int
     saturation: int
     value: int
-    black_inclusive_flag: str | None
+    black_inclusive_flag: str | None = None
 
 
 class CharacterCashitemEquipmentCustomOrigin(BaseModel):
