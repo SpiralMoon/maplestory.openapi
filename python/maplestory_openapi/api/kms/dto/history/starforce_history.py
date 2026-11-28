@@ -12,12 +12,14 @@ class StarforceHistoryEvent(BaseModel):
         cost_discount_rate (str or None): 이벤트 비용 할인율
         plus_value (str or None): 이벤트 강화 수치 가중값
         starforce_event_range (str or None): 이벤트 적용 강화 시도 가능한 n성 범위
+        recovery_cost_discount_rate (str or None): 흔적 복구 비용 할인율
     """
     success_rate: str | None
     destroy_decrease_rate: str | None
     cost_discount_rate: str | None
     plus_value: str | None
     starforce_event_range: str | None
+    recovery_cost_discount_rate: str | None
 
 
 class StarforceHistoryInfo(BaseModel):

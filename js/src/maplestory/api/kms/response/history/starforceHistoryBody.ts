@@ -4,6 +4,7 @@ export type StarforceEventBody = {
   cost_discount_rate: string | null;
   plus_value: string | null;
   starforce_event_range: string | null;
+  recovery_cost_discount_rate: string | null;
 };
 
 export type StarforceHistoryBody = {

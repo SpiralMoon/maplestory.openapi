@@ -165,6 +165,11 @@ export class StarforceEventDto {
    */
   starforceEventRange: string | null;
 
+  /**
+   * 흔적 복구 비용 할인율
+   */
+  recoveryCostDiscountRate: string | null;
+
   constructor(obj: StarforceEventBody) {
     const {
       success_rate,
@@ -172,6 +177,7 @@ export class StarforceEventDto {
       cost_discount_rate,
       plus_value,
       starforce_event_range,
+      recovery_cost_discount_rate,
     } = obj;
 
     this.successRate = success_rate;
@@ -179,6 +185,7 @@ export class StarforceEventDto {
     this.costDiscountRate = cost_discount_rate;
     this.plusValue = plus_value;
     this.starforceEventRange = starforce_event_range;
+    this.recoveryCostDiscountRate = recovery_cost_discount_rate;
   }
 }
 

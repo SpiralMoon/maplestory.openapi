@@ -157,6 +157,12 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("starforce_event_range")]
         public string? StarforceEventRange { get; set; }
+
+        /// <summary>
+        /// 흔적 복구 비용 할인율
+        /// </summary>
+        [JsonProperty("recovery_cost_discount_rate")]
+        public string? RecoveryCostDiscountRate { get; set; }
     }
 
     /// <summary>

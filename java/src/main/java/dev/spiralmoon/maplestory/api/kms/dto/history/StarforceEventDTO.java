@@ -44,4 +44,10 @@ public class StarforceEventDTO {
      */
     @JsonProperty("starforce_event_range")
     private String starforceEventRange;
+
+    /**
+     * 흔적 복구 비용 할인율
+     */
+    @JsonProperty("recovery_cost_discount_rate")
+    private String recoveryCostDiscountRate;
 }
