@@ -46,6 +46,7 @@ from maplestory_openapi.api.kms.dto.scheduler.scheduler_character_state import S
 from maplestory_openapi.api.kms.dto.history.cube_history import CubeHistory
 from maplestory_openapi.api.kms.dto.history.potential_history import PotentialHistory
 from maplestory_openapi.api.kms.dto.history.starforce_history import StarforceHistory
+from maplestory_openapi.api.kms.dto.history.soul_potential_history import SoulPotentialHistory
 
 from maplestory_openapi.api.kms.dto.ranking.overall_ranking import OverallRanking
 from maplestory_openapi.api.kms.dto.ranking.guild_ranking import GuildRanking
@@ -1007,6 +1008,31 @@ class MapleStoryApi(BaseMapleStoryApi):
 
         r = await self.fetch(path, query)
         return StarforceHistory(**r)
+
+    async def get_soul_potential_history(self, count, date: datetime | None = None, cursor: str | None = None) -> SoulPotentialHistory:
+        """
+        소울 잠재능력 재설정 이용 결과를 조회합니다.
+
+        - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.
+        - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.
+
+        Args:
+            count(int): 한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+            date(datetime or None): 조회 기준일 (KST) (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+            cursor(str or None): 페이징 처리를 위한 cursor (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+        """
+        path = self.sub_url + '/v1/history/soul-potential'
+        query = {
+            'count': count,
+        }
+
+        if cursor is None:
+            query['date'] = self._to_date_string(self._get_proper_default_datetime(day_offset=0, update_hour=0) if date is None else date)
+        else:
+            query['cursor'] = cursor
+
+        r = await self.fetch(path, query)
+        return SoulPotentialHistory(**r)
 
     #endregion
 

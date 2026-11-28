@@ -34,6 +34,7 @@ import { GuildDto } from './dto/guild/guild';
 import { GuildBasicDto } from './dto/guild/guildBasic';
 import { CubeHistoryResponseDto } from './dto/history/cubeHistory';
 import { PotentialHistoryResponseDto } from './dto/history/potentialHistory';
+import { SoulPotentialHistoryResponseDto } from './dto/history/soulPotentialHistory';
 import { StarforceHistoryResponseDto } from './dto/history/starforceHistory';
 import { InspectionInfoDto } from './dto/inspectionInfo';
 import { removeQuery } from '../common/lib'
@@ -91,6 +92,7 @@ import { GuildBasicBody } from './response/guild/guildBasicBody';
 import { GuildBody } from './response/guild/guildBody';
 import { CubeHistoryResponseBody } from './response/history/cubeHistoryBody';
 import { PotentialHistoryResponseBody } from './response/history/potentialHistoryBody';
+import { SoulPotentialHistoryResponseBody } from './response/history/soulPotentialHistoryBody';
 import { StarforceHistoryResponseBody } from './response/history/starforceHistoryBody';
 import { InspectionInfoSoapBody } from './response/inspectionInfoSoapBody';
 import { CashshopNoticeDetailBody } from './response/notice/cashshopNoticeDetailBody';
@@ -1689,6 +1691,75 @@ export class MapleStoryApi extends base.MapleStoryApi {
     return new PotentialHistoryResponseDto(data);
   }
 
+  /**
+   * 소울 잠재능력 재설정 이용 결과를 조회합니다.
+   * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.
+   * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.
+   *
+   * @param count 한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+   */
+  public async getSoulPotentialHistory(
+    count: number,
+  ): Promise<SoulPotentialHistoryResponseDto>;
+
+  /**
+   * 소울 잠재능력 재설정 이용 결과를 조회합니다.
+   * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.
+   * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.
+   *
+   * @param count 한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+   * @param dateOptions 조회 기준일 (KST) (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+   */
+  public async getSoulPotentialHistory(
+    count: number,
+    dateOptions: DateOptions,
+  ): Promise<SoulPotentialHistoryResponseDto>;
+
+  /**
+   * 소울 잠재능력 재설정 이용 결과를 조회합니다.
+   * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.
+   * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.
+   *
+   * @param count 한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+   * @param cursor 페이징 처리를 위한 cursor (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+   */
+  public async getSoulPotentialHistory(
+    count: number,
+    cursor: string,
+  ): Promise<SoulPotentialHistoryResponseDto>;
+
+  public async getSoulPotentialHistory(
+    count: number,
+    parameter?: DateOptions | string,
+  ): Promise<SoulPotentialHistoryResponseDto> {
+    const path = `${this.subUrl}/v1/history/soul-potential`;
+    const query: SoulPotentialApiQuery = {
+      count,
+    };
+
+    if (typeof parameter === 'string') {
+      query.cursor = parameter;
+    } else if (typeof parameter === 'object' || parameter === undefined) {
+      query.date = this.toDateString(
+        parameter ??
+          this.getProperDefaultDateOptions({
+            hour: 0,
+            minute: 0,
+            dateOffset: 0,
+          }),
+      );
+    }
+
+    const { data } = await this.client.get<SoulPotentialHistoryResponseBody>(
+      path,
+      {
+        params: query,
+      },
+    );
+
+    return new SoulPotentialHistoryResponseDto(data);
+  }
+
   //#endregion
 
   //#region 랭킹 정보 조회
@@ -2600,6 +2671,12 @@ type CubeApiQuery = {
 };
 
 type PotentialApiQuery = {
+  count: number;
+  date?: string;
+  cursor?: string;
+};
+
+type SoulPotentialApiQuery = {
   count: number;
   date?: string;
   cursor?: string;

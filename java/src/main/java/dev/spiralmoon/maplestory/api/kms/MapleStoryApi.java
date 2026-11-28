@@ -1763,6 +1763,61 @@ public class MapleStoryApi extends dev.spiralmoon.maplestory.api.common.MapleSto
         return future;
     }
 
+    /**
+     * 소울 잠재능력 재설정 이용 결과를 조회합니다.<br>
+     * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.<br>
+     * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.<br>
+     *
+     * @param count 한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+     */
+    public CompletableFuture<SoulPotentialHistoryResponseDTO> getSoulPotentialHistory(int count) {
+        return this.getSoulPotentialHistory(count, getProperDefaultDateTime(new LatestApiUpdateTimeOption(0, 0, 0)));
+    }
+
+    /**
+     * 소울 잠재능력 재설정 이용 결과를 조회합니다.<br>
+     * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.<br>
+     * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.<br>
+     *
+     * @param count         한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+     * @param localDateTime 조회 기준일 (KST) (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+     */
+    public CompletableFuture<SoulPotentialHistoryResponseDTO> getSoulPotentialHistory(int count, @NonNull LocalDateTime localDateTime) {
+        final CompletableFuture<SoulPotentialHistoryResponseDTO> future = new CompletableFuture<>();
+
+        try {
+            final String date = toDateString(localDateTime);
+
+            buildRetrofit()
+                    .create(SoulPotentialApi.class)
+                    .getSoulPotentialHistoryByDate(this.apiKey, count, date)
+                    .enqueue(createCallback(future, SoulPotentialHistoryResponseDTO.class));
+        } catch (Exception e) {
+            future.completeExceptionally(e);
+        }
+
+        return future;
+    }
+
+    /**
+     * 소울 잠재능력 재설정 이용 결과를 조회합니다.<br>
+     * - 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.<br>
+     * - 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.<br>
+     *
+     * @param count  한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)
+     * @param cursor 페이징 처리를 위한 cursor (date와 cursor 파라미터 중 1개 이상은 필수 입력)
+     */
+    public CompletableFuture<SoulPotentialHistoryResponseDTO> getSoulPotentialHistory(int count, @NonNull String cursor) {
+        final CompletableFuture<SoulPotentialHistoryResponseDTO> future = new CompletableFuture<>();
+
+        buildRetrofit()
+                .create(SoulPotentialApi.class)
+                .getSoulPotentialHistoryByCursor(this.apiKey, count, cursor)
+                .enqueue(createCallback(future, SoulPotentialHistoryResponseDTO.class));
+
+        return future;
+    }
+
     //#endregion
 
     //#region 랭킹 정보 조회

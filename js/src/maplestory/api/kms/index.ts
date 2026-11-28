@@ -36,6 +36,7 @@ export * from './dto/guild/guildBasic';
 
 export * from './dto/history/cubeHistory';
 export * from './dto/history/potentialHistory';
+export * from './dto/history/soulPotentialHistory';
 export * from './dto/history/starforceHistory';
 
 export * from './dto/notice/cashshopNoticeDetail';

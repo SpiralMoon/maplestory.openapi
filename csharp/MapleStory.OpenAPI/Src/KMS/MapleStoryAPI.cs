@@ -1508,6 +1508,60 @@ namespace MapleStory.OpenAPI.KMS
             return await Get<PotentialHistoryResponseDTO>(path, query);
         }
 
+        /// <summary>
+        /// 소울 잠재능력 재설정 이용 결과를 조회합니다.
+        /// <para>- 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.</para>
+        /// <para>- 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.</para>
+        /// </summary>
+        /// <param name="count">한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)</param>
+        public Task<SoulPotentialHistoryResponseDTO> GetSoulPotentialHistory(int count)
+        {
+            return GetSoulPotentialHistory(count, GetProperDefaultDateTimeOffset(new Base.Param.LatestApiUpdateTimeOption
+            {
+                Hour = 0,
+                Minute = 0,
+                DateOffset = 0
+            }));
+        }
+
+        /// <summary>
+        /// 소울 잠재능력 재설정 이용 결과를 조회합니다.
+        /// <para>- 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.</para>
+        /// <para>- 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.</para>
+        /// </summary>
+        /// <param name="count">한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)</param>
+        /// <param name="dateTimeOffset">조회 기준일 (KST) (date와 cursor 파라미터 중 1개 이상은 필수 입력)</param>
+        public async Task<SoulPotentialHistoryResponseDTO> GetSoulPotentialHistory(int count, DateTimeOffset dateTimeOffset)
+        {
+            var path = $"{subUrl}/v1/history/soul-potential";
+            var query = new Dictionary<string, string?>()
+            {
+                { "count", count.ToString() },
+                { "date", ToDateString(dateTimeOffset) }
+            };
+
+            return await Get<SoulPotentialHistoryResponseDTO>(path, query);
+        }
+
+        /// <summary>
+        /// 소울 잠재능력 재설정 이용 결과를 조회합니다.
+        /// <para>- 소울 잠재능력 재설정 이용 결과는 최근 2년 데이터만 조회 가능합니다.</para>
+        /// <para>- 소울 잠재능력 재설정 이용 정보는 최대 30분 후 확인 가능합니다.</para>
+        /// </summary>
+        /// <param name="count">한번에 가져오려는 결과의 갯수(최소 10, 최대 1000)</param>
+        /// <param name="cursor">페이징 처리를 위한 cursor (date와 cursor 파라미터 중 1개 이상은 필수 입력)</param>
+        public async Task<SoulPotentialHistoryResponseDTO> GetSoulPotentialHistory(int count, string cursor)
+        {
+            var path = $"{subUrl}/v1/history/soul-potential";
+            var query = new Dictionary<string, string?>()
+            {
+                { "count", count.ToString() },
+                { "cursor", cursor }
+            };
+
+            return await Get<SoulPotentialHistoryResponseDTO>(path, query);
+        }
+
         #endregion
 
         #region 랭킹 정보 조회
