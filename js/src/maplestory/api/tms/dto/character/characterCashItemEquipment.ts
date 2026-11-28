@@ -4,6 +4,7 @@ import {
   CharacterCashItemEquipmentColoringPrismBody,
   CharacterCashItemEquipmentOptionBody,
   CharacterCashItemEquipmentPresetBody,
+  CharacterCashItemEquipmentSkillInfoBody,
 } from '../../response/character/characterCashItemEquipmentBody';
 
 /**
@@ -265,6 +266,11 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
   public override skills: string[];
 
   /**
+   * 現金道具附加的技能資訊
+   */
+  public skillInfo: CharacterCashItemEquipmentSkillInfoDto[];
+
+  /**
    * 自由造型券 使用狀態（0：未使用，1：已使用）
    */
   public override freestyleFlag: string | null;
@@ -285,6 +291,7 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       cash_item_coloring_prism,
       item_gender,
       skills,
+      skill_info,
       freestyle_flag,
     } = obj;
 
@@ -302,6 +309,9 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       : null;
     this.itemGender = item_gender;
     this.skills = skills;
+    this.skillInfo = (skill_info ?? []).map(
+      (skill) => new CharacterCashItemEquipmentSkillInfoDto(skill),
+    );
     this.freestyleFlag = freestyle_flag;
 
     if (date_expire === 'expired') {
@@ -324,5 +334,27 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
    */
   public get isFreestyleFlag() {
     return this.freestyleFlag === '1';
+  }
+}
+
+/**
+ * 現金道具附加的技能資訊
+ */
+export class CharacterCashItemEquipmentSkillInfoDto {
+  /**
+   * 技能名稱
+   */
+  public skillName: string;
+
+  /**
+   * 技能等級
+   */
+  public skillLevel: number;
+
+  constructor(obj: CharacterCashItemEquipmentSkillInfoBody) {
+    const { skill_name, skill_level } = obj;
+
+    this.skillName = skill_name;
+    this.skillLevel = skill_level;
   }
 }

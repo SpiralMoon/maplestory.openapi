@@ -27,6 +27,7 @@ export type CharacterCashItemEquipmentPresetBody = {
   cash_item_coloring_prism: CharacterCashItemEquipmentColoringPrismBody | null;
   item_gender: string | null;
   skills: string[];
+  skill_info: CharacterCashItemEquipmentSkillInfoBody[];
   freestyle_flag: string | null;
 };
 
@@ -40,4 +41,9 @@ export type CharacterCashItemEquipmentColoringPrismBody = {
   hue: number;
   saturation: number;
   value: number;
+};
+
+export type CharacterCashItemEquipmentSkillInfoBody = {
+  skill_name: string;
+  skill_level: number;
 };

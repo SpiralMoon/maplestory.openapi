@@ -35,6 +35,18 @@ class CharacterCashitemEquipmentOption(BaseModel, BaseCharacterCashitemEquipment
     option_value: str
 
 
+class CharacterCashitemEquipmentSkillInfo(BaseModel):
+    """
+    現金道具附加的技能資訊
+
+    Attributes:
+        skill_name (str): 技能名稱
+        skill_level (int): 技能等級
+    """
+    skill_name: str
+    skill_level: int
+
+
 class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipmentPreset):
     """
     外型預設
@@ -54,6 +66,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
         cash_item_coloring_prism (CharacterCashitemEquipmentColoringPrism or None): 現金道具彩色稜鏡資訊
         item_gender (str or None): 道具可裝備性別
         skills (list[str]): 技能名稱
+        skill_info (list[CharacterCashitemEquipmentSkillInfo]): 現金道具附加的技能資訊
         freestyle_flag (str or None): 自由造型券 使用狀態（0：未使用，1：已使用）
     """
     cash_item_equipment_part: str
@@ -70,6 +83,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
     cash_item_coloring_prism: CharacterCashitemEquipmentColoringPrism | None
     item_gender: str | None
     skills: list[str]
+    skill_info: list[CharacterCashitemEquipmentSkillInfo]
     freestyle_flag: str | None
 
     @property
@@ -90,7 +104,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
             values["date_option_expire"] = None
         return values
 
-    @field_validator("cash_item_option", "skills", mode="before")
+    @field_validator("cash_item_option", "skills", "skill_info", mode="before")
     @classmethod
     def null_as_empty(cls, v):
         if v is None:
