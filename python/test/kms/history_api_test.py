@@ -132,5 +132,40 @@ class TestGetCubeHistory(unittest.IsolatedAsyncioTestCase):
         print(e.value.error_code, e.value.message)
 
 
+class TestGetSoulPotentialHistory(unittest.IsolatedAsyncioTestCase):
+    async def test_success_get_soul_potential_history(self):
+        count = 1000
+        response = await api.get_soul_potential_history(count)
+        print(response)
+
+    async def test_success_get_soul_potential_history_with_date(self):
+        count = 1000
+        response = await api.get_soul_potential_history(count, date=datetime(2026, 9, 17))
+        print(response)
+
+    # TODO 테스트 데이터 확보 후 주석 해제
+    # async def test_success_get_soul_potential_history_with_cursor(self):
+    #     count = 10
+    #     response = await api.get_soul_potential_history(count, date=datetime(2026, 9, 17))
+    #     next_cursor = response.next_cursor
+    #     assert next_cursor is not None
+    #     next_response = await api.get_soul_potential_history(count, cursor=next_cursor)
+    #     print(next_response)
+
+    async def test_fail_get_soul_potential_history_with_invalid_cursor_throw_OPENAPI00003(self):
+        invalid_cursor = 'invalid_cursor_123'
+        with pytest.raises(MapleStoryApiException) as e:
+            await api.get_soul_potential_history(1000, cursor=invalid_cursor)
+        assert e.value.error_code == 'OPENAPI00003'
+        print(e.value.error_code, e.value.message)
+
+    async def test_fail_get_soul_potential_history_with_excessive_count_throw_OPENAPI00004(self):
+        count = 9999
+        with pytest.raises(MapleStoryApiException) as e:
+            await api.get_soul_potential_history(count)
+        assert e.value.error_code == 'OPENAPI00004'
+        print(e.value.error_code, e.value.message)
+
+
 if __name__ == '__main__':
     unittest.main()

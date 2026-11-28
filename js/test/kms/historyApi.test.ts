@@ -212,4 +212,63 @@ describe('History Information Retrieval', () => {
       }
     });
   });
+
+  describe('getSoulPotentialHistory', () => {
+    test('success: getSoulPotentialHistory', async () => {
+      const count = 1000;
+      const response = await api.getSoulPotentialHistory(count);
+
+      console.log(toString(response));
+    });
+
+    test('success: getSoulPotentialHistory with date', async () => {
+      const count = 1000;
+      const response = await api.getSoulPotentialHistory(count, {
+        year: 2026,
+        month: 9,
+        day: 17,
+      });
+      console.log(toString(response));
+    });
+
+    // TODO 테스트 데이터 확보 후 주석 해제
+    // test('success: getSoulPotentialHistory with cursor', async () => {
+    //   const count = 10;
+    //   const response = await api.getSoulPotentialHistory(count, {
+    //     year: 2026,
+    //     month: 9,
+    //     day: 17,
+    //   });
+    //   const { nextCursor } = response; // 결과가 count 보다 많은 경우에만 nextCursor가 반환 됩니다.
+    //   expect(nextCursor).toBeDefined();
+    //   const nextResponse = await api.getSoulPotentialHistory(count, nextCursor!);
+    //   console.log(toString(nextResponse));
+    // });
+
+    test('fail: getSoulPotentialHistory with invalid cursor throw OPENAPI00003', async () => {
+      const invalidCursor = 'invalid_cursor_123';
+      try {
+        await api.getSoulPotentialHistory(1000, invalidCursor);
+        fail('An error should have been thrown.');
+      } catch (e) {
+        const error = e as MapleStoryApiError;
+        expect(error).toBeInstanceOf(MapleStoryApiError);
+        expect(error.errorCode).toBe(MapleStoryApiErrorCode.OPENAPI00003);
+        console.log(error.errorCode, error.message);
+      }
+    });
+
+    test('fail: getSoulPotentialHistory with excessive count throw OPENAPI00004', async () => {
+      try {
+        const count = 9999;
+        await api.getSoulPotentialHistory(count);
+        fail('An error should have been thrown.');
+      } catch (e) {
+        const error = e as MapleStoryApiError;
+        expect(error).toBeInstanceOf(MapleStoryApiError);
+        expect(error.errorCode).toBe(MapleStoryApiErrorCode.OPENAPI00004);
+        console.log(error.errorCode, error.message);
+      }
+    });
+  });
 });
