@@ -261,11 +261,6 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
   public override itemGender: string | null;
 
   /**
-   * 技能名稱
-   */
-  public override skills: string[];
-
-  /**
    * 現金道具附加的技能資訊
    */
   public skillInfo: CharacterCashItemEquipmentSkillInfoDto[];
@@ -290,7 +285,6 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       cash_item_label,
       cash_item_coloring_prism,
       item_gender,
-      skills,
       skill_info,
       freestyle_flag,
     } = obj;
@@ -308,7 +302,6 @@ export class CharacterCashItemEquipmentPresetDto extends base.CharacterCashItemE
       ? new CharacterCashItemEquipmentColoringPrismDto(cash_item_coloring_prism)
       : null;
     this.itemGender = item_gender;
-    this.skills = skills;
     this.skillInfo = (skill_info ?? []).map(
       (skill) => new CharacterCashItemEquipmentSkillInfoDto(skill),
     );

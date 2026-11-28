@@ -65,7 +65,6 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
         cash_item_label (str or None): 現金道具等級資訊
         cash_item_coloring_prism (CharacterCashitemEquipmentColoringPrism or None): 現金道具彩色稜鏡資訊
         item_gender (str or None): 道具可裝備性別
-        skills (list[str]): 技能名稱
         skill_info (list[CharacterCashitemEquipmentSkillInfo]): 現金道具附加的技能資訊
         freestyle_flag (str or None): 自由造型券 使用狀態（0：未使用，1：已使用）
     """
@@ -82,7 +81,6 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
     cash_item_label: str | None
     cash_item_coloring_prism: CharacterCashitemEquipmentColoringPrism | None
     item_gender: str | None
-    skills: list[str]
     skill_info: list[CharacterCashitemEquipmentSkillInfo]
     freestyle_flag: str | None
 
@@ -104,7 +102,7 @@ class CharacterCashitemEquipmentPreset(BaseModel, BaseCharacterCashitemEquipment
             values["date_option_expire"] = None
         return values
 
-    @field_validator("cash_item_option", "skills", "skill_info", mode="before")
+    @field_validator("cash_item_option", "skill_info", mode="before")
     @classmethod
     def null_as_empty(cls, v):
         if v is None:

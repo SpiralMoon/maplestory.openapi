@@ -107,13 +107,6 @@ public class CharacterCashItemEquipmentPresetDTO implements dev.spiralmoon.maple
     private String itemGender;
 
     /**
-     * 技能名稱
-     */
-    @JsonProperty("skills")
-    @JsonSetter(nulls = Nulls.AS_EMPTY)
-    private List<String> skills;
-
-    /**
      * 現金道具附加的技能資訊
      */
     @JsonProperty("skill_info")

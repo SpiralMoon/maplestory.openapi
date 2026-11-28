@@ -279,13 +279,6 @@ namespace MapleStory.OpenAPI.TMS.DTO
         public override string? ItemGender { get; set; }
 
         /// <summary>
-        /// 技能名稱
-        /// </summary>
-        [JsonProperty("skills")]
-        [JsonConverter(typeof(NullAsEmptyConverter))]
-        public override List<string> Skills { get; set; } = new();
-
-        /// <summary>
         /// 現金道具附加的技能資訊
         /// </summary>
         [JsonProperty("skill_info")]
