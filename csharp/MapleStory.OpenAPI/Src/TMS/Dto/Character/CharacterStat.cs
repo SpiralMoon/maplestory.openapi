@@ -44,6 +44,13 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// </summary>
         [JsonProperty("remain_ap")]
         public override int RemainAp { get; set; }
+
+        /// <summary>
+        /// 師徒系統屬性資訊
+        /// </summary>
+        [JsonProperty("mentorship_stat")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterMentorshipStatDTO> MentorshipStat { get; set; } = new();
     }
 
     /// <summary>
@@ -62,5 +69,23 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// </summary>
         [JsonProperty("stat_value")]
         public override string StatValue { get; set; }
+    }
+
+    /// <summary>
+    /// 師徒系統屬性資訊
+    /// </summary>
+    public class CharacterMentorshipStatDTO
+    {
+        /// <summary>
+        /// 屬性名稱
+        /// </summary>
+        [JsonProperty("stat_name")]
+        public string StatName { get; set; }
+
+        /// <summary>
+        /// 屬性值
+        /// </summary>
+        [JsonProperty("stat_value")]
+        public string StatValue { get; set; }
     }
 }
