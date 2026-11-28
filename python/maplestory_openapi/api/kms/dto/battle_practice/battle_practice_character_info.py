@@ -1218,7 +1218,7 @@ class BattlePracticeUnionRaiderObject(BaseModel):
         union_state_stat (list[str]): 적용 중인 유니온 스탯 효과
     """
     union_raider_stat: list[str]
-    union_occupied_stat: list[str]
+    union_occupied_stat: list[str] = []
     union_state_stat: list[str] = []
 
     @field_validator(

@@ -32,7 +32,7 @@ public class BattlePracticeUnionRaiderObjectDTO {
      */
     @JsonProperty("union_occupied_stat")
     @JsonSetter(nulls = Nulls.AS_EMPTY)
-    private List<String> unionOccupiedStat;
+    private List<String> unionOccupiedStat = new ArrayList<>();
 
     /**
      * 적용 중인 유니온 스탯 효과

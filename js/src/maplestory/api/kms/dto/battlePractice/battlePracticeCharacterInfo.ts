@@ -3111,7 +3111,7 @@ export class BattlePracticeUnionRaiderObjectDto {
 
   constructor(obj: BattlePracticeUnionRaiderObjectBody) {
     this.unionRaiderStat = obj.union_raider_stat;
-    this.unionOccupiedStat = obj.union_occupied_stat;
+    this.unionOccupiedStat = obj.union_occupied_stat ?? [];
     this.unionStateStat = obj.union_state_stat ?? [];
   }
 }
