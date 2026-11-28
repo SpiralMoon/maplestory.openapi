@@ -789,8 +789,8 @@ class BattlePracticeCharacterPetEquipment(BaseModel):
     연무장 입장 시 캐릭터 펫 장착 정보
 
     Attributes:
-        item_name (str): 아이템 명
-        item_icon (str): 아이템 아이콘
+        item_name (str or None): 아이템 명
+        item_icon (str or None): 아이템 아이콘
         item_description (str or None): 아이템 설명
         item_option (list[BattlePracticeCharacterPetEquipmentItemOption]): 아이템의 표기상 옵션
         scroll_upgrade (int): 주문서 횟수
@@ -799,8 +799,8 @@ class BattlePracticeCharacterPetEquipment(BaseModel):
         item_shape_icon (str or None): 아이템 외형 아이콘
         item_date_expire (datetime or None): 아이템 만료 시간
     """
-    item_name: str
-    item_icon: str
+    item_name: str | None
+    item_icon: str | None
     item_description: str | None
     item_option: list[BattlePracticeCharacterPetEquipmentItemOption]
     scroll_upgrade: int
