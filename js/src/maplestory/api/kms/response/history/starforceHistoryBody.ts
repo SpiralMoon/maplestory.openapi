@@ -1,9 +1,9 @@
 export type StarforceEventBody = {
-  success_rate: string;
+  success_rate: string | null;
   destroy_decrease_rate: string | null;
-  cost_discount_rate: string;
-  plus_value: string;
-  starforce_event_range: string;
+  cost_discount_rate: string | null;
+  plus_value: string | null;
+  starforce_event_range: string | null;
 };
 
 export type StarforceHistoryBody = {

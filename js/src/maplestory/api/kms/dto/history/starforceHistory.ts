@@ -163,7 +163,7 @@ export class StarforceEventDto {
   /**
    * 이벤트 적용 강화 시도 가능한 n성 범위
    */
-  starforceEventRange: string;
+  starforceEventRange: string | null;
 
   constructor(obj: StarforceEventBody) {
     const {

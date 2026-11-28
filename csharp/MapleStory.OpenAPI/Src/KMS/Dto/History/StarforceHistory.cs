@@ -156,7 +156,7 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// 이벤트 적용 강화 시도 가능한 n성 범위
         /// </summary>
         [JsonProperty("starforce_event_range")]
-        public string StarforceEventRange { get; set; }
+        public string? StarforceEventRange { get; set; }
     }
 
     /// <summary>
