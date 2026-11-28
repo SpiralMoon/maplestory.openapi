@@ -1605,6 +1605,16 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
   public override additionalPotentialOptionGrade: string | null;
 
   /**
+   * 소울 잠재능력 등급
+   */
+  public soulPotentialGrade: string | null;
+
+  /**
+   * 소울 증폭 단계
+   */
+  public soulPotentialAmplifiedGrade: number | null;
+
+  /**
    * 잠재능력 첫 번째 옵션
    */
   public override potentialOption1: string | null;
@@ -1633,6 +1643,21 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
    * 에디셔널 잠재능력 세 번째 옵션
    */
   public override additionalPotentialOption3: string | null;
+
+  /**
+   * 소울 잠재능력 첫 번째 옵션
+   */
+  public soulPotentialOption1: string | null;
+
+  /**
+   * 소울 잠재능력 두 번째 옵션
+   */
+  public soulPotentialOption2: string | null;
+
+  /**
+   * 소울 잠재능력 세 번째 옵션
+   */
+  public soulPotentialOption3: string | null;
 
   /**
    * 착용 레벨 증가
@@ -1695,6 +1720,21 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
   public override soulOption: string | null;
 
   /**
+   * 소울 공격력 증가 옵션
+   */
+  public soulPad: string | null;
+
+  /**
+   * 소울 마력 증가 옵션
+   */
+  public soulMad: string | null;
+
+  /**
+   * 소울 활성 여부 (0:비활성, 1:활성)
+   */
+  public soulActive: string | null;
+
+  /**
    * 장비 기타 옵션
    */
   public override itemEtcOption: CharacterItemEquipmentEtcOptionDto;
@@ -1752,12 +1792,17 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
       additional_potential_option_flag,
       potential_option_grade,
       additional_potential_option_grade,
+      soul_potential_grade,
+      soul_potential_amplified_grade,
       potential_option_1,
       potential_option_2,
       potential_option_3,
       additional_potential_option_1,
       additional_potential_option_2,
       additional_potential_option_3,
+      soul_potential_option_1,
+      soul_potential_option_2,
+      soul_potential_option_3,
       equipment_level_increase,
       item_exceptional_option,
       item_add_option,
@@ -1770,6 +1815,9 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
       scroll_upgradeable_count,
       soul_name,
       soul_option,
+      soul_pad,
+      soul_mad,
+      soul_active,
       item_etc_option,
       starforce,
       starforce_scroll_flag,
@@ -1797,12 +1845,17 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
     this.additionalPotentialOptionFlag = additional_potential_option_flag;
     this.potentialOptionGrade = potential_option_grade;
     this.additionalPotentialOptionGrade = additional_potential_option_grade;
+    this.soulPotentialGrade = soul_potential_grade;
+    this.soulPotentialAmplifiedGrade = soul_potential_amplified_grade;
     this.potentialOption1 = potential_option_1;
     this.potentialOption2 = potential_option_2;
     this.potentialOption3 = potential_option_3;
     this.additionalPotentialOption1 = additional_potential_option_1;
     this.additionalPotentialOption2 = additional_potential_option_2;
     this.additionalPotentialOption3 = additional_potential_option_3;
+    this.soulPotentialOption1 = soul_potential_option_1;
+    this.soulPotentialOption2 = soul_potential_option_2;
+    this.soulPotentialOption3 = soul_potential_option_3;
     this.equipmentLevelIncrease = equipment_level_increase;
     this.itemExceptionalOption = new CharacterItemEquipmentExceptionalOptionDto(
       item_exceptional_option,
@@ -1819,6 +1872,9 @@ export class CharacterItemEquipmentInfoDto extends base.CharacterItemEquipmentIn
     this.scrollUpgradeableCount = scroll_upgradeable_count;
     this.soulName = soul_name;
     this.soulOption = soul_option;
+    this.soulPad = soul_pad;
+    this.soulMad = soul_mad;
+    this.soulActive = soul_active;
     this.itemEtcOption = new CharacterItemEquipmentEtcOptionDto(
       item_etc_option,
     );

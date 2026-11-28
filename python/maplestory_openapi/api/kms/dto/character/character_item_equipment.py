@@ -256,6 +256,11 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
         additional_potential_option_1(str or None): 에디셔널 잠재능력 첫번째 옵션
         additional_potential_option_2(str or None): 에디셔널 잠재능력 두번째 옵션
         additional_potential_option_3(str or None): 에디셔널 잠재능력 세번째 옵션
+        soul_potential_grade(str or None): 소울 잠재능력 등급
+        soul_potential_amplified_grade(int or None): 소울 증폭 단계
+        soul_potential_option_1(str or None): 소울 잠재능력 첫 번째 옵션
+        soul_potential_option_2(str or None): 소울 잠재능력 두 번째 옵션
+        soul_potential_option_3(str or None): 소울 잠재능력 세 번째 옵션
         equipment_level_increase(int): 장비 레벨 증가
         item_exceptional_option(CharacterItemEquipmentExceptionalOption): 장비 특별 옵션 정보
         item_add_option(CharacterItemEquipmentAddOption): 장비 추가 옵션
@@ -268,6 +273,9 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
         scroll_upgradeable_count(str): 업그레이드 가능 횟수
         soul_name(str or None): 소울 명
         soul_option(str or None): 소울 옵션
+        soul_pad(str or None): 소울 공격력 증가 옵션
+        soul_mad(str or None): 소울 마력 증가 옵션
+        soul_active(str or None): 소울 활성 여부 (0:비활성, 1:활성)
         item_etc_option(CharacterItemEquipmentEtcOption): 장비 기타 옵션
         starforce(str): 스타포스 강화 단계
         starforce_scroll_flag(str): 놀라운 장비 강화 주문서 사용 여부 (0:미사용, 1:사용)
@@ -297,6 +305,11 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
     additional_potential_option_1: str | None
     additional_potential_option_2: str | None
     additional_potential_option_3: str | None
+    soul_potential_grade: str | None
+    soul_potential_amplified_grade: int | None
+    soul_potential_option_1: str | None
+    soul_potential_option_2: str | None
+    soul_potential_option_3: str | None
     equipment_level_increase: int
     item_exceptional_option: CharacterItemEquipmentExceptionalOption
     item_add_option: CharacterItemEquipmentAddOption
@@ -309,6 +322,9 @@ class CharacterItemEquipmentInfo(BaseModel, BaseCharacterItemEquipmentInfo):
     scroll_upgradeable_count: str
     soul_name: str | None
     soul_option: str | None
+    soul_pad: str | None
+    soul_mad: str | None
+    soul_active: str | None
     item_etc_option: CharacterItemEquipmentEtcOption
     starforce: str
     starforce_scroll_flag: str
