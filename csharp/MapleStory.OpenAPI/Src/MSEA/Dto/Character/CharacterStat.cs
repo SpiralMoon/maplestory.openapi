@@ -44,6 +44,13 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// </summary>
         [JsonProperty("remain_ap")]
         public override int RemainAp { get; set; }
+
+        /// <summary>
+        /// Mentorship system stat information
+        /// </summary>
+        [JsonProperty("mentorship_stat")]
+        [JsonConverter(typeof(NullAsEmptyConverter))]
+        public List<CharacterMentorshipStatDTO> MentorshipStat { get; set; } = new();
     }
 
     /// <summary>
@@ -62,5 +69,23 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// </summary>
         [JsonProperty("stat_value")]
         public override string StatValue { get; set; }
+    }
+
+    /// <summary>
+    /// Mentorship system stat information
+    /// </summary>
+    public class CharacterMentorshipStatDTO
+    {
+        /// <summary>
+        /// Stat name
+        /// </summary>
+        [JsonProperty("stat_name")]
+        public string StatName { get; set; }
+
+        /// <summary>
+        /// Stat value
+        /// </summary>
+        [JsonProperty("stat_value")]
+        public string StatValue { get; set; }
     }
 }

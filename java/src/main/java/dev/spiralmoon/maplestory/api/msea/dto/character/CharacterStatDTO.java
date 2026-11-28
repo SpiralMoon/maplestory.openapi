@@ -47,6 +47,13 @@ public class CharacterStatDTO implements dev.spiralmoon.maplestory.api.common.dt
     private int remainAp;
 
     /**
+     * Mentorship system stat information
+     */
+    @JsonProperty("mentorship_stat")
+    @JsonSetter(nulls = Nulls.AS_EMPTY)
+    private List<CharacterMentorshipStatDTO> mentorshipStat;
+
+    /**
      * Reference date for query (SGT, daily data with hours and minutes set to 0)
      */
     public ZonedDateTime getDate() {
