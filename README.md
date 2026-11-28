@@ -32,6 +32,14 @@
 >
 > 💡 Notice 4: Migration is required when updating from version 2.x.x to 3.0.0. Please refer to the documentation for details.
 
+<a href="https://www.star-history.com/?repos=spiralmoon%2Fmaplestory.openapi&type=date&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&legend=top-left" />
+ </picture>
+</a>
+
 ## Supported
 ### Languages
 <div align="center">

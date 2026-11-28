@@ -32,6 +32,13 @@
 > 
 >💡 알림4: Version 2.x.x → 3.0.0 업데이트 과정에서 마이그레이션이 필요합니다. 문서를 참고 해주세요.
 
+<a href="https://www.star-history.com/?repos=spiralmoon%2Fmaplestory.openapi&type=date&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=spiralmoon/maplestory.openapi&type=date&legend=top-left" />
+ </picture>
+</a>
 
 ## Supported
 ### Languages
