@@ -34,7 +34,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
   /**
    * Preset number for equipped cash item
    */
-  public override presetNo: number;
+  public override presetNo: number | null;
 
   /**
    * Equipped cash item
@@ -99,7 +99,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
     this.characterGender = character_gender!;
     this.characterClass = character_class!;
     this.characterLookMode = character_look_mode;
-    this.presetNo = preset_no!;
+    this.presetNo = preset_no;
     this.cashItemEquipmentBase = cash_item_equipment_base.map(
       (preset) => new CharacterCashItemEquipmentPresetDto(preset),
     );

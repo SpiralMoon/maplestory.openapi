@@ -221,7 +221,7 @@ class CharacterCashitemEquipment(BaseModel, BaseCharacterCashitemEquipment):
         character_class (str): 캐릭터 직업
         character_look_mode (str or None): 캐릭터 외형 모드 (0: 일반 모드, 1: 제로인 경우 베타, 엔젤릭버스터인 경우 드레스 업 모드)
         world_share_master_label_activate_flag (str or None): 월드 공유 마스터라벨 슬롯 활성화 여부 (0:비활성, 1:활성)
-        preset_no (int): 적용 중인 캐시 장비 프리셋 번호
+        preset_no (int or None): 적용 중인 캐시 장비 프리셋 번호
         cash_item_equipment_base (list[CharacterCashitemEquipmentPreset]): 장착 중인 캐시 장비
         cash_item_equipment_preset_1 (list[CharacterCashitemEquipmentPreset]): 1번 코디 프리셋
         cash_item_equipment_preset_2 (list[CharacterCashitemEquipmentPreset]): 2번 코디 프리셋
@@ -237,7 +237,7 @@ class CharacterCashitemEquipment(BaseModel, BaseCharacterCashitemEquipment):
     character_class: str
     character_look_mode: str | None
     world_share_master_label_activate_flag: str | None
-    preset_no: int
+    preset_no: int | None
     cash_item_equipment_base: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_1: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_2: list[CharacterCashitemEquipmentPreset]

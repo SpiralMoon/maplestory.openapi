@@ -50,7 +50,7 @@ public class CharacterCashItemEquipmentDTO implements dev.spiralmoon.maplestory.
      * Preset number for equipped cash item
      */
     @JsonProperty("preset_no")
-    private int presetNo;
+    private Integer presetNo;
 
     /**
      * Equipped cash item

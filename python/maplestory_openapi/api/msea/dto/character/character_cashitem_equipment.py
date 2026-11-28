@@ -119,7 +119,7 @@ class CharacterCashitemEquipment(BaseModel, BaseCharacterCashitemEquipment):
         character_gender (str): Character gender
         character_class (str): Character job
         character_look_mode (str or None): Character appearance mode (0:Normal mode, 1:Beta for Zero, Dress-up mode for Angelic Buster)
-        preset_no (int): Preset number for equipped cash item
+        preset_no (int or None): Preset number for equipped cash item
         cash_item_equipment_base (list[CharacterCashitemEquipmentPreset]): Equipped cash item
         cash_item_equipment_preset_1 (list[CharacterCashitemEquipmentPreset]): Cosmetic item preset 1
         cash_item_equipment_preset_2 (list[CharacterCashitemEquipmentPreset]): Cosmetic item preset 2
@@ -133,7 +133,7 @@ class CharacterCashitemEquipment(BaseModel, BaseCharacterCashitemEquipment):
     character_gender: str
     character_class: str
     character_look_mode: str | None
-    preset_no: int
+    preset_no: int | None
     cash_item_equipment_base: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_1: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_2: list[CharacterCashitemEquipmentPreset]

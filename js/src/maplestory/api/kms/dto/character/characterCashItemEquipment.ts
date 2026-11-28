@@ -41,7 +41,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
   /**
    * 적용 중인 캐시 장비 프리셋 번호
    */
-  public override presetNo: number;
+  public override presetNo: number | null;
 
   /**
    * 장착 중인 캐시 장비
@@ -115,7 +115,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
     this.characterLookMode = character_look_mode;
     this.worldShareMasterLabelActivateFlag =
       world_share_master_label_activate_flag;
-    this.presetNo = preset_no!;
+    this.presetNo = preset_no;
     this.cashItemEquipmentBase = cash_item_equipment_base.map(
       (preset) => new CharacterCashItemEquipmentPresetDto(preset),
     );

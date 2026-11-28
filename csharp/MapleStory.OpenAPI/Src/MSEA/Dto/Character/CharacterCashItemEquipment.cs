@@ -48,7 +48,7 @@ namespace MapleStory.OpenAPI.MSEA.DTO
         /// Active cash equipment preset number
         /// </summary>
         [JsonProperty("preset_no")]
-        public override int PresetNo { get; set; }
+        public override int? PresetNo { get; set; }
 
         /// <summary>
         /// Currently equipped cash items

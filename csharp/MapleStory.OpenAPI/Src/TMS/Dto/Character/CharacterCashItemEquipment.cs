@@ -48,7 +48,7 @@ namespace MapleStory.OpenAPI.TMS.DTO
         /// 目前套用的現金道具預設編號
         /// </summary>
         [JsonProperty("preset_no")]
-        public override int PresetNo { get; set; }
+        public override int? PresetNo { get; set; }
 
         /// <summary>
         /// 目前已裝備的現金道具

@@ -133,7 +133,7 @@ class CharacterCashitemEquipment(BaseModel, BaseCharacterCashitemEquipment):
     character_gender: str
     character_class: str
     character_look_mode: str | None
-    preset_no: int
+    preset_no: int | None
     cash_item_equipment_base: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_1: list[CharacterCashitemEquipmentPreset]
     cash_item_equipment_preset_2: list[CharacterCashitemEquipmentPreset]

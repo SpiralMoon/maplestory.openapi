@@ -34,7 +34,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
   /**
    * 目前套用的現金道具預設編號
    */
-  public override presetNo: number;
+  public override presetNo: number | null;
 
   /**
    * 目前已裝備的現金道具
@@ -99,7 +99,7 @@ export class CharacterCashItemEquipmentDto extends base.CharacterCashItemEquipme
     this.characterGender = character_gender!;
     this.characterClass = character_class!;
     this.characterLookMode = character_look_mode;
-    this.presetNo = preset_no!;
+    this.presetNo = preset_no;
     this.cashItemEquipmentBase = cash_item_equipment_base.map(
       (preset) => new CharacterCashItemEquipmentPresetDto(preset),
     );
