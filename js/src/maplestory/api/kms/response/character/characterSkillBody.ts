@@ -12,4 +12,7 @@ export type CharacterSkillInfoBody = {
   skill_effect: string;
   skill_effect_next: string | null;
   skill_icon: string;
+  cutin_name: string | null;
+  cutin_description: string | null;
+  cutin_icon: string | null;
 };

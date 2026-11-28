@@ -77,6 +77,21 @@ export class CharacterSkillInfoDto extends base.CharacterSkillInfoDto {
    */
   public override skillIcon: string;
 
+  /**
+   * 컷인 이펙트 명
+   */
+  public cutinName: string | null;
+
+  /**
+   * 컷인 이펙트 설명
+   */
+  public cutinDescription: string | null;
+
+  /**
+   * 컷인 이펙트 아이콘
+   */
+  public cutinIcon: string | null;
+
   constructor(obj: CharacterSkillInfoBody) {
     super();
 
@@ -87,6 +102,9 @@ export class CharacterSkillInfoDto extends base.CharacterSkillInfoDto {
       skill_effect,
       skill_effect_next,
       skill_icon,
+      cutin_name,
+      cutin_description,
+      cutin_icon,
     } = obj;
 
     this.skillName = skill_name;
@@ -95,5 +113,8 @@ export class CharacterSkillInfoDto extends base.CharacterSkillInfoDto {
     this.skillEffect = skill_effect;
     this.skillEffectNext = skill_effect_next;
     this.skillIcon = skill_icon;
+    this.cutinName = cutin_name;
+    this.cutinDescription = cutin_description;
+    this.cutinIcon = cutin_icon;
   }
 }

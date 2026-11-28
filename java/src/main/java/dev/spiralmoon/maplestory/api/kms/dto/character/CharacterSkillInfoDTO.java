@@ -50,4 +50,22 @@ public class CharacterSkillInfoDTO implements dev.spiralmoon.maplestory.api.comm
      */
     @JsonProperty("skill_icon")
     private String skillIcon;
+
+    /**
+     * 컷인 이펙트 명
+     */
+    @JsonProperty("cutin_name")
+    private String cutinName;
+
+    /**
+     * 컷인 이펙트 설명
+     */
+    @JsonProperty("cutin_description")
+    private String cutinDescription;
+
+    /**
+     * 컷인 이펙트 아이콘
+     */
+    @JsonProperty("cutin_icon")
+    private String cutinIcon;
 }

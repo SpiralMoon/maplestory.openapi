@@ -86,5 +86,23 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("skill_icon")]
         public override string SkillIcon { get; set; }
+
+        /// <summary>
+        /// 컷인 이펙트 명
+        /// </summary>
+        [JsonProperty("cutin_name")]
+        public string? CutinName { get; set; }
+
+        /// <summary>
+        /// 컷인 이펙트 설명
+        /// </summary>
+        [JsonProperty("cutin_description")]
+        public string? CutinDescription { get; set; }
+
+        /// <summary>
+        /// 컷인 이펙트 아이콘
+        /// </summary>
+        [JsonProperty("cutin_icon")]
+        public string? CutinIcon { get; set; }
     }
 }

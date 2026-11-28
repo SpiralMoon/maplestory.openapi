@@ -16,6 +16,9 @@ class CharacterSkillInfo(BaseModel, BaseCharacterSkillInfo):
         skill_effect (str or None): 스킬 레벨 별 효과 설명
         skill_effect_next (str or None): 다음 스킬 레벨 효과 설명
         skill_icon (str): 스킬 아이콘
+        cutin_name (str or None): 컷인 이펙트 명
+        cutin_description (str or None): 컷인 이펙트 설명
+        cutin_icon (str or None): 컷인 이펙트 아이콘
     """
     skill_name: str
     skill_description: str
@@ -23,6 +26,9 @@ class CharacterSkillInfo(BaseModel, BaseCharacterSkillInfo):
     skill_effect: str | None
     skill_effect_next: str | None = None
     skill_icon: str
+    cutin_name: str | None
+    cutin_description: str | None
+    cutin_icon: str | None
 
 
 class CharacterSkill(BaseModel, BaseCharacterSkill):
