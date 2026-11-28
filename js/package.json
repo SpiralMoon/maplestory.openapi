@@ -94,7 +94,7 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=12"
+    "node": ">=14"
   },
   "email": "dev.spiralmoon@gmail.com",
   "umd:name": "maplestory-openapi"
