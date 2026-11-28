@@ -134,12 +134,17 @@ export type BattlePracticeCharacterItemEquipmentBody = {
   additional_potential_option_flag: string | null;
   potential_option_grade: string | null;
   additional_potential_option_grade: string | null;
+  soul_potential_grade: string | null;
+  soul_potential_amplified_grade: number | null;
   potential_option_1: string | null;
   potential_option_2: string | null;
   potential_option_3: string | null;
   additional_potential_option_1: string | null;
   additional_potential_option_2: string | null;
   additional_potential_option_3: string | null;
+  soul_potential_option_1: string | null;
+  soul_potential_option_2: string | null;
+  soul_potential_option_3: string | null;
   equipment_level_increase: number;
   item_exceptional_option: BattlePracticeCharacterItemExceptionalOptionBody;
   item_add_option: BattlePracticeCharacterItemAddOptionBody;
@@ -152,6 +157,9 @@ export type BattlePracticeCharacterItemEquipmentBody = {
   scroll_upgrade_able_count: string;
   soul_name: string | null;
   soul_option: string | null;
+  soul_pad: string | null;
+  soul_mad: string | null;
+  soul_active: string | null;
   item_etc_option: BattlePracticeCharacterItemEtcOptionBody;
   starforce: string;
   starforce_scroll_flag: string;

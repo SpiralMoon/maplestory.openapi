@@ -103,6 +103,18 @@ public class BattlePracticeCharacterItemEquipmentDTO {
     private String additionalPotentialOptionGrade;
 
     /**
+     * 소울 잠재능력 등급
+     */
+    @JsonProperty("soul_potential_grade")
+    private String soulPotentialGrade;
+
+    /**
+     * 소울 증폭 단계
+     */
+    @JsonProperty("soul_potential_amplified_grade")
+    private Integer soulPotentialAmplifiedGrade;
+
+    /**
      * 잠재능력 첫 번째 옵션
      */
     @JsonProperty("potential_option_1")
@@ -137,6 +149,24 @@ public class BattlePracticeCharacterItemEquipmentDTO {
      */
     @JsonProperty("additional_potential_option_3")
     private String additionalPotentialOption3;
+
+    /**
+     * 소울 잠재능력 첫 번째 옵션
+     */
+    @JsonProperty("soul_potential_option_1")
+    private String soulPotentialOption1;
+
+    /**
+     * 소울 잠재능력 두 번째 옵션
+     */
+    @JsonProperty("soul_potential_option_2")
+    private String soulPotentialOption2;
+
+    /**
+     * 소울 잠재능력 세 번째 옵션
+     */
+    @JsonProperty("soul_potential_option_3")
+    private String soulPotentialOption3;
 
     /**
      * 착용 레벨 증가
@@ -209,6 +239,24 @@ public class BattlePracticeCharacterItemEquipmentDTO {
      */
     @JsonProperty("soul_option")
     private String soulOption;
+
+    /**
+     * 소울 공격력 증가 옵션
+     */
+    @JsonProperty("soul_pad")
+    private String soulPad;
+
+    /**
+     * 소울 마력 증가 옵션
+     */
+    @JsonProperty("soul_mad")
+    private String soulMad;
+
+    /**
+     * 소울 활성 여부 (0:비활성, 1:활성)
+     */
+    @JsonProperty("soul_active")
+    private String soulActive;
 
     /**
      * 장비 기타 옵션 정보

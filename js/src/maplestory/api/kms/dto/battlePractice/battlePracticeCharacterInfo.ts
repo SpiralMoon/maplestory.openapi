@@ -739,6 +739,16 @@ export class BattlePracticeCharacterItemEquipmentDto {
   public additionalPotentialOptionGrade: string | null;
 
   /**
+   * 소울 잠재능력 등급
+   */
+  public soulPotentialGrade: string | null;
+
+  /**
+   * 소울 증폭 단계
+   */
+  public soulPotentialAmplifiedGrade: number | null;
+
+  /**
    * 잠재능력 첫 번째 옵션
    */
   public potentialOption1: string | null;
@@ -767,6 +777,21 @@ export class BattlePracticeCharacterItemEquipmentDto {
    * 에디셔널 잠재능력 세 번째 옵션
    */
   public additionalPotentialOption3: string | null;
+
+  /**
+   * 소울 잠재능력 첫 번째 옵션
+   */
+  public soulPotentialOption1: string | null;
+
+  /**
+   * 소울 잠재능력 두 번째 옵션
+   */
+  public soulPotentialOption2: string | null;
+
+  /**
+   * 소울 잠재능력 세 번째 옵션
+   */
+  public soulPotentialOption3: string | null;
 
   /**
    * 착용 레벨 증가
@@ -829,6 +854,21 @@ export class BattlePracticeCharacterItemEquipmentDto {
   public soulOption: string | null;
 
   /**
+   * 소울 공격력 증가 옵션
+   */
+  public soulPad: string | null;
+
+  /**
+   * 소울 마력 증가 옵션
+   */
+  public soulMad: string | null;
+
+  /**
+   * 소울 활성 여부 (0:비활성, 1:활성)
+   */
+  public soulActive: string | null;
+
+  /**
    * 장비 기타 옵션 정보
    */
   public itemEtcOption: BattlePracticeCharacterItemEtcOptionDto;
@@ -882,12 +922,17 @@ export class BattlePracticeCharacterItemEquipmentDto {
     this.additionalPotentialOptionFlag = obj.additional_potential_option_flag;
     this.potentialOptionGrade = obj.potential_option_grade;
     this.additionalPotentialOptionGrade = obj.additional_potential_option_grade;
+    this.soulPotentialGrade = obj.soul_potential_grade;
+    this.soulPotentialAmplifiedGrade = obj.soul_potential_amplified_grade;
     this.potentialOption1 = obj.potential_option_1;
     this.potentialOption2 = obj.potential_option_2;
     this.potentialOption3 = obj.potential_option_3;
     this.additionalPotentialOption1 = obj.additional_potential_option_1;
     this.additionalPotentialOption2 = obj.additional_potential_option_2;
     this.additionalPotentialOption3 = obj.additional_potential_option_3;
+    this.soulPotentialOption1 = obj.soul_potential_option_1;
+    this.soulPotentialOption2 = obj.soul_potential_option_2;
+    this.soulPotentialOption3 = obj.soul_potential_option_3;
     this.equipmentLevelIncrease = obj.equipment_level_increase;
     this.itemExceptionalOption =
       new BattlePracticeCharacterItemExceptionalOptionDto(
@@ -905,6 +950,9 @@ export class BattlePracticeCharacterItemEquipmentDto {
     this.scrollUpgradeAbleCount = obj.scroll_upgrade_able_count;
     this.soulName = obj.soul_name;
     this.soulOption = obj.soul_option;
+    this.soulPad = obj.soul_pad;
+    this.soulMad = obj.soul_mad;
+    this.soulActive = obj.soul_active;
     this.itemEtcOption = new BattlePracticeCharacterItemEtcOptionDto(
       obj.item_etc_option,
     );

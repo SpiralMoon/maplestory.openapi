@@ -443,6 +443,11 @@ class BattlePracticeCharacterItemEquipment(BaseModel):
         additional_potential_option_1 (str or None): 에디셔널 잠재능력 첫 번째 옵션
         additional_potential_option_2 (str or None): 에디셔널 잠재능력 두 번째 옵션
         additional_potential_option_3 (str or None): 에디셔널 잠재능력 세 번째 옵션
+        soul_potential_grade (str or None): 소울 잠재능력 등급
+        soul_potential_amplified_grade (int or None): 소울 증폭 단계
+        soul_potential_option_1 (str or None): 소울 잠재능력 첫 번째 옵션
+        soul_potential_option_2 (str or None): 소울 잠재능력 두 번째 옵션
+        soul_potential_option_3 (str or None): 소울 잠재능력 세 번째 옵션
         equipment_level_increase (int): 착용 레벨 증가
         item_exceptional_option (BattlePracticeCharacterItemExceptionalOption): 장비 특별 옵션 정보
         item_add_option (BattlePracticeCharacterItemAddOption): 장비 추가 옵션 정보
@@ -455,6 +460,9 @@ class BattlePracticeCharacterItemEquipment(BaseModel):
         scroll_upgrade_able_count (str): 주문서 잔여 횟수
         soul_name (str or None): 소울 명
         soul_option (str or None): 소울 옵션
+        soul_pad (str or None): 소울 공격력 증가 옵션
+        soul_mad (str or None): 소울 마력 증가 옵션
+        soul_active (str or None): 소울 활성 여부 (0:비활성, 1:활성)
         item_etc_option (BattlePracticeCharacterItemEtcOption): 장비 기타 옵션 정보
         starforce (str): 강화 단계
         starforce_scroll_flag (str): 놀라운 장비 강화 주문서 사용 여부 (0:미사용, 1:사용)
@@ -502,6 +510,14 @@ class BattlePracticeCharacterItemEquipment(BaseModel):
     special_ring_level: int
     date_expire: datetime | None
     freestyle_flag: str | None
+    soul_potential_grade: str | None = None
+    soul_potential_amplified_grade: int | None = None
+    soul_potential_option_1: str | None = None
+    soul_potential_option_2: str | None = None
+    soul_potential_option_3: str | None = None
+    soul_pad: str | None = None
+    soul_mad: str | None = None
+    soul_active: str | None = None
 
 
 class BattlePracticeCharacterItemDragonEquipment(BaseModel):

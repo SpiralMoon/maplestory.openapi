@@ -623,6 +623,18 @@ namespace MapleStory.OpenAPI.KMS.DTO
         public string? AdditionalPotentialOptionGrade { get; set; }
 
         /// <summary>
+        /// 소울 잠재능력 등급
+        /// </summary>
+        [JsonProperty("soul_potential_grade")]
+        public string? SoulPotentialGrade { get; set; }
+
+        /// <summary>
+        /// 소울 증폭 단계
+        /// </summary>
+        [JsonProperty("soul_potential_amplified_grade")]
+        public long? SoulPotentialAmplifiedGrade { get; set; }
+
+        /// <summary>
         /// 잠재능력 첫 번째 옵션
         /// </summary>
         [JsonProperty("potential_option_1")]
@@ -657,6 +669,24 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("additional_potential_option_3")]
         public string? AdditionalPotentialOption3 { get; set; }
+
+        /// <summary>
+        /// 소울 잠재능력 첫 번째 옵션
+        /// </summary>
+        [JsonProperty("soul_potential_option_1")]
+        public string? SoulPotentialOption1 { get; set; }
+
+        /// <summary>
+        /// 소울 잠재능력 두 번째 옵션
+        /// </summary>
+        [JsonProperty("soul_potential_option_2")]
+        public string? SoulPotentialOption2 { get; set; }
+
+        /// <summary>
+        /// 소울 잠재능력 세 번째 옵션
+        /// </summary>
+        [JsonProperty("soul_potential_option_3")]
+        public string? SoulPotentialOption3 { get; set; }
 
         /// <summary>
         /// 착용 레벨 증가
@@ -729,6 +759,24 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// </summary>
         [JsonProperty("soul_option")]
         public string? SoulOption { get; set; }
+
+        /// <summary>
+        /// 소울 공격력 증가 옵션
+        /// </summary>
+        [JsonProperty("soul_pad")]
+        public string? SoulPad { get; set; }
+
+        /// <summary>
+        /// 소울 마력 증가 옵션
+        /// </summary>
+        [JsonProperty("soul_mad")]
+        public string? SoulMad { get; set; }
+
+        /// <summary>
+        /// 소울 활성 여부 (0:비활성, 1:활성)
+        /// </summary>
+        [JsonProperty("soul_active")]
+        public string? SoulActive { get; set; }
 
         /// <summary>
         /// 장비 기타 옵션 정보
