@@ -2513,9 +2513,10 @@ export class BattlePracticeCharacterPetEquipmentDto {
     this.scrollUpgradable = obj.scroll_upgradable;
     this.itemShape = obj.item_shape;
     this.itemShapeIcon = obj.item_shape_icon;
-    this.itemDateExpire = obj.item_date_expire
-      ? new Date(obj.item_date_expire)
-      : null;
+    this.itemDateExpire =
+      obj.item_date_expire && obj.item_date_expire !== '-1'
+        ? new Date(obj.item_date_expire)
+        : null;
   }
 }
 

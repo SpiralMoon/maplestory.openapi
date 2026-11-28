@@ -809,6 +809,11 @@ class BattlePracticeCharacterPetEquipment(BaseModel):
     item_shape_icon: str | None
     item_date_expire: datetime | None
 
+    @field_validator('item_date_expire', mode='before')
+    @classmethod
+    def unequipped_as_none(cls, v):
+        return None if v == '-1' else v
+
 
 class BattlePracticeCharacterPetAutoSkill(BaseModel):
     """

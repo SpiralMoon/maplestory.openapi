@@ -67,6 +67,13 @@ class CharacterPetEquipmentItem(BaseModel, BaseCharacterPetEquipmentItem):
             return []
         return v
 
+    @field_validator("item_date_expire", mode="before")
+    @classmethod
+    def unequipped_as_none(cls, v):
+        if v == '-1':
+            return None
+        return v
+
 
 class CharacterPetEquipmentPetiteLunaPetSkill(BaseModel):
     """
@@ -118,6 +125,13 @@ class CharacterPetEquipmentWorldSharePetEquipmentPreset(BaseModel):
     def null_as_empty(cls, v):
         if v is None:
             return []
+        return v
+
+    @field_validator("item_date_expire", mode="before")
+    @classmethod
+    def unequipped_as_none(cls, v):
+        if v == '-1':
+            return None
         return v
 
 

@@ -80,7 +80,7 @@ public class BattlePracticeCharacterPetEquipmentDTO {
      * 아이템 만료 시간
      */
     public ZonedDateTime getItemDateExpire() {
-        return itemDateExpire != null
+        return itemDateExpire != null && !"-1".equals(itemDateExpire)
                 ? Utils.toZonedDateTime(this.itemDateExpire)
                 : null;
     }

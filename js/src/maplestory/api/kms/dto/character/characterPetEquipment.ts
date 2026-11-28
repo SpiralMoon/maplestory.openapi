@@ -780,7 +780,10 @@ export class CharacterPetEquipmentItemDto extends base.CharacterPetEquipmentItem
     this.scrollUpgradable = scroll_upgradable;
     this.itemShape = item_shape;
     this.itemShapeIcon = item_shape_icon;
-    this.itemDateExpire = item_date_expire ? new Date(item_date_expire) : null;
+    this.itemDateExpire =
+      item_date_expire && item_date_expire !== '-1'
+        ? new Date(item_date_expire)
+        : null;
   }
 }
 
@@ -870,6 +873,9 @@ export class CharacterPetEquipmentWorldSharePetEquipmentPresetDto {
     this.scrollUpgradable = scroll_upgradable;
     this.itemShape = item_shape;
     this.itemShapeIcon = item_shape_icon;
-    this.itemDateExpire = item_date_expire ? new Date(item_date_expire) : null;
+    this.itemDateExpire =
+      item_date_expire && item_date_expire !== '-1'
+        ? new Date(item_date_expire)
+        : null;
   }
 }

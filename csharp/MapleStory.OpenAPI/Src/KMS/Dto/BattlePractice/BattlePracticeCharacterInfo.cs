@@ -2450,20 +2450,21 @@ namespace MapleStory.OpenAPI.KMS.DTO
         /// <summary>
         /// 아이템 만료 시간
         /// </summary>
-        [JsonProperty("item_date_expire")]
         public DateTimeOffset? ItemDateExpire
         {
             get
             {
-                return _itemDateExpire?.ToOffset(TimeSpan.FromHours(9));
-            }
-            set
-            {
-                _itemDateExpire = value;
+                if (_itemDateExpire != null && _itemDateExpire != "-1")
+                {
+                    return DateTimeOffset.Parse(_itemDateExpire).ToOffset(TimeSpan.FromHours(9));
+                }
+
+                return null;
             }
         }
 
-        private DateTimeOffset? _itemDateExpire;
+        [JsonProperty("item_date_expire")]
+        private string? _itemDateExpire { get; set; }
     }
 
     /// <summary>
